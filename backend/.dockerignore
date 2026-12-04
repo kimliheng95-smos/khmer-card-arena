@@ -1,0 +1,6 @@
+target/
+.mvn/timing.properties
+*.log
+.DS_Store
+src/main/resources/application.properties
+.env

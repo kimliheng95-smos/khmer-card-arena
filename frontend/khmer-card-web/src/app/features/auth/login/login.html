@@ -19,7 +19,6 @@
       </a>
     </div>
   </header>
-
   <!-- Main Content -->
   <main class="flex-1 mx-auto w-full max-w-5xl grid items-center gap-10 py-10 lg:grid-cols-[1fr_430px]">
     <section class="lg-enter lg-d1 space-y-4">
@@ -74,6 +73,13 @@
             class="glass-input"
           />
         </div>
+
+        @if (missingCloudBackend()) {
+          <p class="rounded-xl border border-amber-400/35 bg-amber-500/15 px-4 py-2.5 text-xs text-amber-100">
+            Cloud backend URL is not set yet. Add GitHub Actions variable
+            <strong>BACKEND_URL</strong> pointing to your Render/Koyeb URL and re-run deploy.
+          </p>
+        }
 
         @if (errorMessage()) {
           <p class="rounded-xl border border-red-400/35 bg-red-500/15 px-4 py-2.5 text-sm text-red-200" role="alert">

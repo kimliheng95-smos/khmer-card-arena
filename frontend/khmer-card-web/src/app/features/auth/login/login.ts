@@ -3,6 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
 import { GameType } from '../../../core/services/game';
+import { isMissingCloudBackendConfig } from '../../../core/utils/api-url';
 import { extractErrorMessage } from '../../../core/utils/http-error';
 import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
@@ -28,6 +29,7 @@ export class Login {
 
   readonly errorMessage = signal('');
   readonly isLoading = signal(false);
+  readonly missingCloudBackend = signal(isMissingCloudBackendConfig());
 
   constructor() {
     const qp = this.route?.snapshot?.queryParamMap;

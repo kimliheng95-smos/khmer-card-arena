@@ -10,6 +10,7 @@ Multiplayer card & dice arena for friends: private/public rooms (up to 6 players
 
 - Rules: [docs/GAME-RULES.md](docs/GAME-RULES.md) · Requirements: [docs/PRD.md](docs/PRD.md)
 - API: [docs/API.md](docs/API.md) · Database: [docs/ERD.md](docs/ERD.md)
+- Free Cloud Deployment: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 
 ## Run it
 
