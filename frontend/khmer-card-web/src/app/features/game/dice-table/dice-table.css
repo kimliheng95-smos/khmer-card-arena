@@ -1,0 +1,110 @@
+.die {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
+}
+
+.die[data-face='1'],
+.die[data-face='4'] {
+  color: #dc2626;
+}
+
+.die.mystery {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px dashed rgba(255, 255, 255, 0.38);
+}
+
+.die-pop {
+  animation: die-pop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes die-pop {
+  0% {
+    transform: rotate(-25deg) scale(0.7);
+  }
+  70% {
+    transform: rotate(8deg) scale(1.08);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+.dice-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+  color: white;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.dice-spot.compact {
+  padding: 0.45rem 0.25rem;
+  border-radius: 0.75rem;
+}
+
+.dice-spot:not(:disabled):hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dice-spot:disabled {
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
+.dice-spot.has-bet {
+  background: rgba(250, 204, 21, 0.16);
+  border-color: rgba(250, 204, 21, 0.7);
+}
+
+.dice-spot.winner {
+  box-shadow: 0 0 0 2.5px #ffffff;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.chip {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  border: 3px dashed rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+  color: white;
+  background: #475569;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chip[data-value='10'] {
+  background: #2563eb;
+}
+.chip[data-value='50'] {
+  background: #16a34a;
+}
+.chip[data-value='100'] {
+  background: #111827;
+}
+.chip[data-value='500'] {
+  background: #9333ea;
+}
+.chip[data-value='1000'] {
+  background: #d97706;
+}
+.chip.selected {
+  transform: translateY(-6px) scale(1.1);
+  box-shadow: 0 0 0 3px #ffffff, 0 10px 18px rgba(0, 0, 0, 0.5);
+}

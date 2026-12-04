@@ -1,11 +1,14 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
-import { RouterLink, Router } from '@angular/router';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
+import { GameType } from '../../../core/services/game';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
+import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, BrandLogo],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -13,6 +16,12 @@ import { extractErrorMessage } from '../../../core/utils/http-error';
 export class Login {
   private auth = inject(Auth);
   private router = inject(Router);
+  private route = inject(ActivatedRoute, { optional: true });
+
+  readonly slides = ARENA_SLIDES;
+  readonly selectedGame = signal<GameType>('POK_DENG');
+  readonly selectedSeats = signal<number | null>(null);
+  readonly activeSlide = computed(() => getSlideByGame(this.selectedGame()));
 
   identifier = '';
   password = '';
@@ -21,14 +30,42 @@ export class Login {
   readonly isLoading = signal(false);
 
   constructor() {
+    const qp = this.route?.snapshot?.queryParamMap;
+    const gameParam = qp?.get('game') as GameType | null;
+    const seatsParam = qp?.get('seats');
+    if (gameParam && ARENA_SLIDES.some((s) => s.gameType === gameParam)) {
+      this.selectedGame.set(gameParam);
+    }
+    if (seatsParam) {
+      const parsed = Number(seatsParam);
+      if (!Number.isNaN(parsed) && parsed >= 2 && parsed <= 6) {
+        this.selectedSeats.set(parsed);
+      }
+    }
+
     afterNextRender(() => {
       if (localStorage.getItem('token')) {
-        void this.router.navigate(['/lobby']);
+        void this.navigateAfterAuth();
       }
     });
   }
 
-  onLogin() {
+  queryCarryOver(): Record<string, string | number> {
+    const params: Record<string, string | number> = { game: this.selectedGame() };
+    const seats = this.selectedSeats();
+    if (seats !== null) {
+      params['seats'] = seats;
+    }
+    return params;
+  }
+
+  private navigateAfterAuth(): Promise<boolean> {
+    return this.router.navigate(['/lobby'], {
+      queryParams: this.queryCarryOver(),
+    });
+  }
+
+  onLogin(): void {
     this.errorMessage.set('');
 
     if (!this.identifier.trim() || !this.password) {
@@ -47,7 +84,7 @@ export class Login {
         next: (response) => {
           localStorage.setItem('token', response.token);
           this.isLoading.set(false);
-          void this.router.navigate(['/lobby']);
+          void this.navigateAfterAuth();
         },
         error: (error) => {
           this.isLoading.set(false);

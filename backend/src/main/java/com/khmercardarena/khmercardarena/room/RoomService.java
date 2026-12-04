@@ -10,6 +10,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import com.khmercardarena.khmercardarena.game.GameDtos.ChatMessage;
 import com.khmercardarena.khmercardarena.game.GameService;
+import com.khmercardarena.khmercardarena.game.GameType;
 import com.khmercardarena.khmercardarena.user.User;
 import com.khmercardarena.khmercardarena.user.UserRepository;
 
@@ -60,11 +61,16 @@ public class RoomService {
     // 1. Create Private or Public Room
     @Transactional
     public Room createRoom(String username, String roomType) {
-        return createRoom(username, roomType, 6);
+        return createRoom(username, roomType, 6, GameType.BACCARAT.name());
     }
 
     @Transactional
     public Room createRoom(String username, String roomType, int maxPlayers) {
+        return createRoom(username, roomType, maxPlayers, GameType.BACCARAT.name());
+    }
+
+    @Transactional
+    public Room createRoom(String username, String roomType, int maxPlayers, String rawGameType) {
 
         User host = findUser(username);
 
@@ -72,8 +78,16 @@ public class RoomService {
             throw bad("Invalid room type");
         }
 
-        if (maxPlayers < 2 || maxPlayers > 6) {
-            throw bad("Max players must be between 2 and 6");
+        GameType parsedGame;
+        try {
+            parsedGame = GameType.parse(rawGameType);
+        } catch (IllegalArgumentException e) {
+            throw bad(e.getMessage());
+        }
+
+        int maxAllowed = parsedGame.maxAllowedPlayers();
+        if (maxPlayers < 2 || maxPlayers > maxAllowed) {
+            throw bad("Max players for " + parsedGame.name() + " must be between 2 and " + maxAllowed);
         }
 
         Room room = new Room();
@@ -81,6 +95,7 @@ public class RoomService {
         room.setRoomCode(generateRoomCode());
         room.setHost(host);
         room.setRoomType(roomType);
+        room.setGameType(parsedGame.name());
         room.setMaxPlayers(maxPlayers);
         room.setStatus("WAITING");
 

@@ -1,54 +1,36 @@
-# Game Rules — Baccarat (Punto Banco)
+# Game Rules — Khmer Card Arena
 
-Every player at the table bets against the same two hands, **Player** and **Banker**. The
-server deals; nobody (including the host) can influence the cards.
+## 1. Pok Deng PvP (ប៉ោកដេង — 2–6 players)
+- Everyone antes **100** chips into the Pot and gets **2 private cards**.
+- **Pok 8 / Pok 9** (2 cards totaling 8 or 9 mod 10) stands automatically.
+- Otherwise click **Hit** (draw a 3rd card) or **Stand**.
+- **Hand ranking** (strongest to weakest):
+  1. Pok 9 (2 cards = 9)
+  2. Pok 8 (2 cards = 8)
+  3. Three of a Kind
+  4. Straight Flush
+  5. Straight
+  6. Three Face Cards (`J`, `Q`, `K`)
+  7. Flush (all cards same suit)
+  8. Point Total (`sum % 10`, 9 down to 0)
+- Highest hand wins the Pot (ties split evenly).
 
-## Card values
-| Card | Points |
-|------|--------|
-| A | 1 |
-| 2 – 9 | face value |
-| 10, J, Q, K | 0 |
+## 2. Tien Len (ទៀនលេន — 2–4 players)
+- Each player is dealt **13 cards**.
+- **Card order**: `3 < 4 < 5 < 6 < 7 < 8 < 9 < 10 < J < Q < K < A < 2`.
+- **Suit order**: `♠ < ♣ < ♦ < ♥`.
+- **Combos**: Single, Pair, Triple, Straight (`3+` consecutive ranks, no `2`), Four of a Kind, Consecutive Pairs (`3+` pairs, no `2`).
+- **Bombs**: `3` consecutive pairs or Four of a Kind beats a single `2`; Four of a Kind or `4` consecutive pairs beats a pair of `2`s.
+- First player to empty all 13 cards wins `100 × (players - 1)` chips from the pot.
 
-A hand's total is the sum of its cards **modulo 10** (e.g. 7 + 8 = 15 → 5).
+## 3. Khmer Dice / Sic Bo (ទាយគ្រាប់ឡុកឡាក់ — 2–6 players)
+- **SMALL (តូច 4–10)** & **BIG (ធំ 11–17)**: pays **1:1** (loses on Triple).
+- **ODD (សេស)** & **EVEN (គូ)**: pays **1:1** (loses on Triple).
+- **SINGLE 1–6**: pays **1:1** per matching die (up to **3:1**).
+- **ANY TRIPLE**: pays **30:1** · **SPECIFIC TRIPLE (`111`–`666`)**: pays **150:1**.
+- **EXACT TOTALS (`4`–`17`)**: pays **6:1** up to **50:1**.
 
-## Round flow
-1. **Betting phase (20 s)** – place chips on PLAYER, BANKER and/or TIE. Click a spot repeatedly to stack chips. You may use *Clear bets* to start over.
-2. **Deal** – Player, Banker, Player, Banker (two cards each).
-3. **Natural** – if either hand totals 8 or 9, no more cards are drawn.
-4. **Third card** – otherwise:
-   - **Player** draws on 0–5, stands on 6–7.
-   - **Banker**, if the Player stood: draws on 0–5, stands on 6–7.
-   - **Banker**, if the Player drew a third card (value *v*):
-
-     | Banker total | Banker draws when *v* is |
-     |--------------|--------------------------|
-     | 0, 1, 2 | always |
-     | 3 | anything except 8 |
-     | 4 | 2 – 7 |
-     | 5 | 4 – 7 |
-     | 6 | 6 – 7 |
-     | 7 | never (stands) |
-5. **Result (10 s)** – the hand closest to 9 wins. Cards are revealed one by one, chips are settled, then the next round starts automatically.
-
-## Bets and payouts
-| Bet | Pays | Notes |
-|-----|------|-------|
-| Player | 1 : 1 | pushes (returned) on a tie |
-| Banker | 0.95 : 1 | 5 % commission, rounded down; pushes on a tie |
-| Tie | 8 : 1 | loses if Player or Banker wins |
-
-## Limits
-- Minimum bet: **10** chips per click; maximum **5,000** per spot.
-- You cannot bet on both Player and Banker in the same round.
-- Total bets in a round cannot exceed your chip balance.
-- Starting balance: **10,000** chips. If your balance drops below the minimum bet you are given **1,000** chips so you can keep playing.
-
-## Table
-- Up to **6** seats per room. The host may *fill empty seats with bots*; bots bet randomly (Player 45 %, Banker 45 %, Tie 10 %) and are replaced when humans join.
-- The 8-deck shoe is re-shuffled when fewer than 20 cards remain.
-- A table closes automatically after 5 rounds in a row without any human bet.
-- If the host leaves, the player who has been in the room longest becomes host. When the last player leaves the room is closed.
-
-## Stats
-For every round in which you placed at least one bet: *played* +1; *won* +1 if your net result is positive; *lost* +1 if negative (a push counts only as played).
+## 4. Baccarat (Punto Banco — 2–6 players)
+- Card values: `A = 1`, `2–9 = face`, `10/J/Q/K = 0` (hand total `sum % 10`).
+- Official Punto Banco drawing rules (naturals `8`/`9`, Player draws `0–5`, Banker tableau).
+- Payouts: Player `1:1`, Banker `0.95:1` (5% commission), Tie `8:1` (Player/Banker bets push on Tie).

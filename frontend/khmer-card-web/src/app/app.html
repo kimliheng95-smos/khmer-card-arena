@@ -1,1 +1,37 @@
-<router-outlet />
+<div class="relative min-h-screen w-full overflow-x-hidden bg-[#07090e] text-white">
+  <!-- Persistent looping atmospheric backdrop with central core scrim (masks center sphere while keeping outer motion beams) -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <video
+      #bgVideoEl
+      class="h-full w-full object-cover"
+      autoplay
+      [muted]="true"
+      loop
+      playsinline
+      [src]="bgVideo"
+      aria-hidden="true"
+    ></video>
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/50"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="absolute inset-0"
+      style="
+        background: radial-gradient(
+          circle 30vmax at 50% 42%,
+          rgba(7, 9, 14, 0.97) 0%,
+          rgba(7, 9, 14, 0.92) 38%,
+          rgba(7, 9, 14, 0.38) 68%,
+          transparent 100%
+        );
+      "
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <!-- Route content above backdrop -->
+  <div class="relative z-10 min-h-screen w-full">
+    <router-outlet />
+  </div>
+</div>

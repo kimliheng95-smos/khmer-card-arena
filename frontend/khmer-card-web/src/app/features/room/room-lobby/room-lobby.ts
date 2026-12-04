@@ -6,10 +6,11 @@ import { ChatMessage, GameService } from '../../../core/services/game';
 import { Room, RoomPlayer, RoomService } from '../../../core/services/room';
 import { User } from '../../../core/services/user';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 
 @Component({
   selector: 'app-room-lobby',
-  imports: [FormsModule],
+  imports: [FormsModule, BrandLogo],
   templateUrl: './room-lobby.html',
   styleUrl: './room-lobby.css',
 })
@@ -210,6 +211,19 @@ export class RoomLobby {
         this.errorMessage.set(extractErrorMessage(error, 'Unable to leave the room.'));
       },
     });
+  }
+
+  gameLabel(): string {
+    switch (this.room()?.gameType) {
+      case 'POK_DENG':
+        return 'Pok Deng PvP';
+      case 'TIEN_LEN':
+        return 'Tien Len';
+      case 'DICE':
+        return 'Khmer Dice';
+      default:
+        return 'Baccarat';
+    }
   }
 
   copyCode(): void {

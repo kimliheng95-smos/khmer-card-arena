@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.khmercardarena.khmercardarena.game.GameDtos.BetRequest;
-import com.khmercardarena.khmercardarena.game.GameDtos.GameState;
 import com.khmercardarena.khmercardarena.game.GameDtos.StartGameRequest;
+import com.khmercardarena.khmercardarena.game.GameDtos.TienLenPlayRequest;
 
 @RestController
 @RequestMapping("/api/games")
@@ -22,9 +22,9 @@ public class GameController {
         this.gameService = gameService;
     }
 
-    // Host starts baccarat in a room
+    // Host starts the room's game (Baccarat, Pok Deng, Tien Len, or Dice)
     @PostMapping("/{roomId}/start")
-    public GameState start(
+    public Object start(
             @PathVariable Long roomId,
             @RequestBody(required = false) StartGameRequest request,
             Authentication authentication) {
@@ -38,11 +38,11 @@ public class GameController {
         gameService.stopGame(authentication.getName(), roomId);
     }
 
-    // Place (add) a bet on PLAYER, BANKER or TIE during the betting phase
+    // Place a bet (Baccarat or Dice)
     @PostMapping("/{roomId}/bet")
-    public GameState bet(
+    public Object bet(
             @PathVariable Long roomId,
-            @RequestBody BetRequest request,
+            @RequestBody(required = false) BetRequest request,
             Authentication authentication) {
         if (request == null) {
             return gameService.placeBet(authentication.getName(), roomId, null, 0);
@@ -50,27 +50,57 @@ public class GameController {
         return gameService.placeBet(authentication.getName(), roomId, request.betType(), request.amount());
     }
 
-    // Remove all of my bets for the current round
+    // Remove all of my bets for the current round (Baccarat or Dice)
     @PostMapping("/{roomId}/clear-bets")
-    public GameState clearBets(@PathVariable Long roomId, Authentication authentication) {
+    public Object clearBets(@PathVariable Long roomId, Authentication authentication) {
         return gameService.clearBets(authentication.getName(), roomId);
     }
 
-    // Player marks ready; if all seated humans are ready, the round deals immediately
+    // Player marks ready; if all seated humans are ready, the round deals/rolls immediately
     @PostMapping("/{roomId}/ready")
-    public GameState ready(@PathVariable Long roomId, Authentication authentication) {
+    public Object ready(@PathVariable Long roomId, Authentication authentication) {
         return gameService.markReady(authentication.getName(), roomId);
     }
 
-    // Host deals immediately without waiting for the betting timer
+    // Host deals/resolves immediately without waiting for the timer
     @PostMapping("/{roomId}/deal")
-    public GameState dealNow(@PathVariable Long roomId, Authentication authentication) {
+    public Object dealNow(@PathVariable Long roomId, Authentication authentication) {
         return gameService.dealNow(authentication.getName(), roomId);
+    }
+
+    // Tien Len: play a card combination on your turn
+    @PostMapping("/{roomId}/tienlen/play")
+    public Object tienLenPlay(
+            @PathVariable Long roomId,
+            @RequestBody(required = false) TienLenPlayRequest request,
+            Authentication authentication) {
+        return gameService.tienLenPlay(
+                authentication.getName(),
+                roomId,
+                request == null ? null : request.cards());
+    }
+
+    // Tien Len: pass on the current trick
+    @PostMapping("/{roomId}/tienlen/pass")
+    public Object tienLenPass(@PathVariable Long roomId, Authentication authentication) {
+        return gameService.tienLenPass(authentication.getName(), roomId);
+    }
+
+    // Pok Deng: draw a 3rd card
+    @PostMapping("/{roomId}/pokdeng/hit")
+    public Object pokDengHit(@PathVariable Long roomId, Authentication authentication) {
+        return gameService.pokDengHit(authentication.getName(), roomId);
+    }
+
+    // Pok Deng: stand with current cards
+    @PostMapping("/{roomId}/pokdeng/stand")
+    public Object pokDengStand(@PathVariable Long roomId, Authentication authentication) {
+        return gameService.pokDengStand(authentication.getName(), roomId);
     }
 
     // Current table state (used on page load / reconnect)
     @GetMapping("/{roomId}/state")
-    public GameState state(@PathVariable Long roomId, Authentication authentication) {
+    public Object state(@PathVariable Long roomId, Authentication authentication) {
         return gameService.getState(authentication.getName(), roomId);
     }
 }

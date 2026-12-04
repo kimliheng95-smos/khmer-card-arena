@@ -1,0 +1,369 @@
+<div class="relative h-screen w-full overflow-hidden text-white">
+  <!-- Navbar -->
+  <header class="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-5 sm:px-8 py-5 lg-enter">
+    <!-- Left Logo -->
+    <app-brand-logo linkTo="/" ariaLabel="Khmer Card Arena home" />
+
+    <!-- Center Glass Nav Pill -->
+    <nav class="hidden md:flex liquid-glass overflow-visible items-center gap-1 rounded-xl px-2 py-2" aria-label="Main">
+      <button
+        type="button"
+        (click)="selectNav('Home')"
+        class="flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+        [class]="activeNav() === 'Home' ? 'bg-white/15 text-white' : 'text-white/70 hover:text-white'"
+      >
+        Home
+      </button>
+
+      <div class="relative">
+        <button
+          type="button"
+          (click)="toggleGamesDropdown()"
+          class="flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+          [class]="gamesMenuOpen() || activeNav() === 'Games' ? 'bg-white/15 text-white' : 'text-white/70 hover:text-white'"
+        >
+          <span>Games</span>
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="mt-px transition-transform duration-200"
+            [class.rotate-180]="gamesMenuOpen()"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        @if (gamesMenuOpen()) {
+          <div
+            class="lg-dropdown-in liquid-glass-surface absolute left-0 top-12 z-40 w-64 rounded-2xl p-2"
+          >
+            @for (slide of slides; track slide.id) {
+              <button
+                type="button"
+                (click)="jumpTo(slide.id); gamesMenuOpen.set(false)"
+                class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer"
+                [class]="
+                  currentIndex() === slide.id
+                    ? 'bg-white/15 text-white'
+                    : 'text-white/75 hover:bg-white/10 hover:text-white'
+                "
+              >
+                <span class="font-medium">{{ slide.titleLine1.replace(' /', '') }}</span>
+                <span class="text-xs text-white/55">2–{{ slide.maxSeats }}P</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        (click)="goToLobby()"
+        class="flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm text-white/70 hover:text-white transition-colors cursor-pointer"
+      >
+        Public Tables
+      </button>
+
+      <button
+        type="button"
+        (click)="openRules()"
+        class="flex items-center gap-0.5 rounded-md px-3 py-1.5 text-sm text-white/70 hover:text-white transition-colors cursor-pointer"
+      >
+        Game Rules
+      </button>
+    </nav>
+
+    <!-- Right CTAs -->
+    <div class="hidden md:flex items-center gap-3">
+      <button
+        type="button"
+        (click)="goToAccount()"
+        class="liquid-glass rounded-full px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/5 cursor-pointer"
+      >
+        {{ isLoggedIn() ? 'My Lobby' : 'Log in' }}
+      </button>
+      <button
+        type="button"
+        (click)="goToBegin()"
+        class="rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black transition-colors hover:bg-white/90 cursor-pointer"
+      >
+        {{ isLoggedIn() ? 'Create Room' : 'Begin Now' }}
+      </button>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      class="liquid-glass rounded-lg p-2 text-white md:hidden cursor-pointer"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      @if (menuOpen()) {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      } @else {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      }
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Menu -->
+  @if (menuOpen()) {
+    <div
+      class="lg-dropdown-in liquid-glass-surface absolute top-[72px] left-4 right-4 z-30 flex flex-col gap-1 rounded-2xl p-4 md:hidden"
+    >
+      <button
+        type="button"
+        (click)="selectNav('Home'); menuOpen.set(false)"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm transition-colors cursor-pointer"
+        [class]="activeNav() === 'Home' ? 'bg-white/15 text-white' : 'text-white/75 hover:text-white'"
+      >
+        <span>Home</span>
+      </button>
+
+      <div class="rounded-lg px-4 py-2">
+        <p class="mb-2 text-xs font-medium uppercase tracking-wider text-white/50">Games</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          @for (slide of slides; track slide.id) {
+            <button
+              type="button"
+              (click)="jumpTo(slide.id); menuOpen.set(false)"
+              class="rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer"
+              [class]="currentIndex() === slide.id ? 'bg-white text-black' : 'bg-white/10 text-white/80'"
+            >
+              {{ slide.titleLine1.replace(' /', '') }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="goToLobby()"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+      >
+        <span>Public Tables</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="openRules(); menuOpen.set(false)"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+      >
+        <span>Game Rules</span>
+      </button>
+
+      <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
+        <button
+          type="button"
+          (click)="goToAccount()"
+          class="liquid-glass flex-1 rounded-full px-4 py-2.5 text-sm font-medium text-white hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          {{ isLoggedIn() ? 'Lobby' : 'Log in' }}
+        </button>
+        <button
+          type="button"
+          (click)="goToBegin()"
+          class="flex-1 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-black hover:bg-white/90 transition-colors cursor-pointer"
+        >
+          {{ isLoggedIn() ? 'Play Now' : 'Begin Now' }}
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Center Animated Playing Cards (replaces center orb) -->
+  <div
+    class="pointer-events-none absolute left-1/2 top-[33%] sm:top-[38%] lg:top-[40%] z-10 -translate-x-1/2 -translate-y-1/2 scale-[0.76] sm:scale-95 lg:scale-100"
+  >
+    <app-hero-cards [gameType]="currentSlide().gameType" />
+  </div>
+
+  <!-- Bottom-Left Editorial Hero Content -->
+  <section class="absolute bottom-0 left-0 z-20 max-w-2xl px-6 sm:px-12 pb-10 sm:pb-16">
+    <div class="lg-enter mb-4 inline-flex items-center gap-2 rounded-full liquid-glass px-3.5 py-1.5 text-xs font-medium text-white/90">
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      <span>Live Now · {{ currentSlide().titleLine1.replace(' /', '') }} ({{ seats() }}P Room)</span>
+    </div>
+
+    <h1 class="lg-enter lg-d1 mb-4 text-4xl sm:text-5xl lg:text-6xl font-medium leading-tight tracking-tight text-white">
+      Play Together, Feel Every Hand
+    </h1>
+
+    <p class="lg-enter lg-d2 mb-7 max-w-md text-sm leading-relaxed text-white/60">
+      Host private 6-player code rooms or join public tables in seconds—experience Pok Deng PvP,
+      Tien Len, Khmer Dice, and Baccarat synchronized in real time.
+    </p>
+
+    <div class="lg-enter lg-d3 flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        (click)="goToPlay()"
+        class="rounded-full bg-white px-6 sm:px-7 py-3 text-sm sm:text-base font-medium text-black transition-colors hover:bg-white/90 cursor-pointer"
+      >
+        Start Today
+      </button>
+
+      <button
+        type="button"
+        (click)="openRules()"
+        class="liquid-glass rounded-full px-6 sm:px-7 py-3 text-sm sm:text-base font-medium text-white transition-colors hover:bg-white/5 cursor-pointer"
+      >
+        Discover How
+      </button>
+    </div>
+  </section>
+
+  <!-- Bottom-Right Interactive Liquid Glass Game Dock (Desktop) -->
+  <aside
+    class="lg-enter lg-d4 liquid-glass-surface glass-card-hover hidden lg:block absolute bottom-12 right-12 z-20 w-80 rounded-2xl p-5"
+  >
+    <div class="mb-3 flex items-center justify-between">
+      <span class="text-xs font-medium uppercase tracking-wider text-white/55">Featured Table</span>
+      <span class="text-xs text-white/75">2–{{ currentSlide().maxSeats }} Players</span>
+    </div>
+
+    <h2 class="text-xl font-medium text-white">
+      {{ currentSlide().titleLine1.replace(' /', '') }}
+    </h2>
+    <p class="mt-1 text-xs leading-relaxed text-white/60">{{ currentSlide().spec }}</p>
+
+    <!-- Game Mode Selector Tabs -->
+    <div class="mt-4 grid grid-cols-2 gap-1.5">
+      @for (slide of slides; track slide.id) {
+        <button
+          type="button"
+          (click)="jumpTo(slide.id)"
+          class="rounded-lg px-2.5 py-2 text-left text-xs font-medium transition-colors cursor-pointer"
+          [class]="
+            currentIndex() === slide.id
+              ? 'bg-white text-black'
+              : 'bg-white/5 text-white/75 hover:bg-white/10 hover:text-white'
+          "
+        >
+          {{ slide.titleLine1.replace(' /', '') }}
+        </button>
+      }
+    </div>
+
+    <!-- Seat Count Stepper + Launch -->
+    <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          aria-label="Fewer players"
+          (click)="adjustSeats(-1)"
+          class="liquid-glass flex h-7 w-7 items-center justify-center rounded-full text-sm text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          −
+        </button>
+        <span class="text-xs font-medium text-white/90">{{ seats() }} Seats</span>
+        <button
+          type="button"
+          aria-label="More players"
+          (click)="adjustSeats(1)"
+          class="liquid-glass flex h-7 w-7 items-center justify-center rounded-full text-sm text-white hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          +
+        </button>
+      </div>
+
+      <button
+        type="button"
+        (click)="goToPlay()"
+        class="rounded-full bg-white px-4 py-1.5 text-xs font-medium text-black hover:bg-white/90 transition-colors cursor-pointer"
+      >
+        Play →
+      </button>
+    </div>
+  </aside>
+
+  <!-- Discover How / Rules Liquid Glass Modal -->
+  @if (showRules()) {
+    <div
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
+      (click)="closeRules()"
+    >
+      <div
+        class="lg-modal-in liquid-glass-surface w-full max-w-lg rounded-3xl p-6 sm:p-7"
+        (click)="$event.stopPropagation()"
+      >
+        <div class="mb-4 flex items-center justify-between">
+          <span class="text-xs font-medium uppercase tracking-wider text-white/60">
+            How To Play · 4 Live Games
+          </span>
+          <button
+            type="button"
+            (click)="closeRules()"
+            aria-label="Close guide"
+            class="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-sm text-white hover:bg-white/10 cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <h2 class="text-2xl font-medium text-white">
+          {{ currentSlide().titleLine1.replace(' /', '') }}
+        </h2>
+        <p class="mt-1 text-xs text-white/60">{{ currentSlide().spec }}</p>
+        <p class="mt-4 text-sm leading-relaxed text-white/80">{{ currentSlide().rulesSummary }}</p>
+
+        <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          @for (slide of slides; track slide.id) {
+            <button
+              type="button"
+              (click)="jumpTo(slide.id)"
+              class="rounded-xl px-3 py-2 text-xs font-medium transition-colors cursor-pointer"
+              [class]="currentIndex() === slide.id ? 'bg-white text-black' : 'bg-white/10 text-white/75 hover:text-white'"
+            >
+              {{ slide.titleLine1.replace(' /', '') }}
+            </button>
+          }
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button
+            type="button"
+            (click)="goToPlay()"
+            class="glass-cta-white flex-1 py-3 text-sm cursor-pointer"
+          >
+            Enter {{ currentSlide().titleLine1.replace(' /', '') }} Lobby
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

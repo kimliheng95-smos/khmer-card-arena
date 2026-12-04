@@ -1,126 +1,143 @@
-<div class="min-h-screen bg-[#101014] text-white">
-  <!-- Navbar -->
-  <nav class="flex items-center justify-between border-b border-white/10 px-6 py-5 lg:px-12">
-    <!-- Logo -->
-    <div class="flex items-center gap-3">
-      <div
-        class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-700 text-2xl"
+<div class="min-h-screen w-full text-white pb-16">
+  <!-- Liquid Glass Navbar -->
+  <header
+    class="lg-enter mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-5"
+  >
+    <app-brand-logo linkTo="/" ariaLabel="Khmer Card Arena showcase" />
+
+    <!-- Center Nav Pill -->
+    <nav
+      class="hidden lg:flex liquid-glass items-center gap-1 rounded-xl px-2 py-2"
+      aria-label="Game Selector"
+    >
+      <a
+        routerLink="/"
+        class="rounded-md px-3 py-1.5 text-sm text-white/70 hover:text-white transition-colors"
       >
-        🃏
+        Home
+      </a>
+      @for (g of gameOptions; track g.type) {
+        <button
+          type="button"
+          (click)="selectGameType(g.type)"
+          class="rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+          [class]="
+            selectedGameType() === g.type
+              ? 'bg-white/15 text-white'
+              : 'text-white/70 hover:text-white'
+          "
+        >
+          {{ g.label }}
+        </button>
+      }
+    </nav>
+
+    <!-- Chips & Profile -->
+    <div class="flex items-center gap-2.5">
+      <div
+        class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-white"
+        aria-label="Available chips"
+      >
+        <span class="mr-1.5 text-amber-300">🪙</span>
+        <span>{{ (user()?.chips ?? 0) | number }}</span>
       </div>
 
-      <div>
-        <h1 class="text-lg font-bold">Khmer Card Arena</h1>
-        <p class="text-xs text-gray-500">Play Baccarat with friends</p>
-      </div>
-    </div>
-
-    <!-- Navbar Right -->
-    <div class="flex items-center gap-3">
-      <!-- Chips -->
-      <div class="rounded-xl border border-yellow-500/20 bg-yellow-500/10 px-4 py-2">
-        <span class="text-yellow-400">🪙 {{ (user()?.chips ?? 0) | number }}</span>
-      </div>
-
-      <!-- Profile Dropdown -->
       <div class="relative">
         <button
+          type="button"
           (click)="toggleProfile()"
-          class="rounded-xl border border-white/10 px-4 py-2 text-sm text-gray-300 hover:bg-white/5"
+          aria-label="Player account menu"
+          class="liquid-glass flex items-center gap-2 rounded-full py-1.5 pl-2 pr-3.5 text-sm font-medium text-white hover:bg-white/5 transition-colors cursor-pointer"
         >
-          {{ user()?.displayName || 'Profile' }} ▼
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-xs font-bold text-black">
+            {{ (user()?.displayName || user()?.username || 'P').charAt(0).toUpperCase() }}
+          </span>
+          <span class="hidden sm:inline">{{ user()?.displayName || 'Profile' }}</span>
+          <span class="text-[11px] opacity-65">▼</span>
         </button>
 
         @if (isProfileOpen()) {
           <div
-            class="absolute right-0 top-14 z-50 w-72 rounded-xl border border-white/10 bg-[#1b1b22] p-4 shadow-xl"
+            class="lg-dropdown-in liquid-glass-surface absolute right-0 top-12 z-50 w-72 rounded-2xl p-4"
           >
             @if (!isEditingProfile()) {
-              <!-- User Information -->
-              <h3 class="font-bold text-white">
-                {{ user()?.displayName }}
-              </h3>
+              <h3 class="font-medium text-white">{{ user()?.displayName }}</h3>
+              <p class="mt-0.5 text-sm text-white/60">&#64;{{ user()?.username }}</p>
+              <p class="mt-0.5 break-all text-xs text-white/45">{{ user()?.email }}</p>
 
-              <p class="mt-1 text-sm text-gray-400">&#64;{{ user()?.username }}</p>
+              <div class="my-3.5 border-t border-white/10"></div>
 
-              <p class="mt-1 break-all text-sm text-gray-500">
-                {{ user()?.email }}
-              </p>
-
-              <div class="my-4 border-t border-white/10"></div>
-
-              <!-- Stats -->
               <div class="grid grid-cols-3 gap-2 text-center">
-                <div class="rounded-lg bg-white/5 p-2">
-                  <p class="text-lg font-bold">{{ user()?.roundsPlayed ?? 0 }}</p>
-                  <p class="text-[10px] uppercase text-gray-500">Played</p>
+                <div class="rounded-xl bg-white/5 p-2">
+                  <p class="text-base font-medium">{{ user()?.roundsPlayed ?? 0 }}</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/50">Played</p>
                 </div>
-                <div class="rounded-lg bg-green-500/10 p-2">
-                  <p class="text-lg font-bold text-green-400">{{ user()?.roundsWon ?? 0 }}</p>
-                  <p class="text-[10px] uppercase text-gray-500">Won</p>
+                <div class="rounded-xl bg-emerald-500/15 p-2">
+                  <p class="text-base font-medium text-emerald-300">{{ user()?.roundsWon ?? 0 }}</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/50">Won</p>
                 </div>
-                <div class="rounded-lg bg-red-500/10 p-2">
-                  <p class="text-lg font-bold text-red-400">{{ user()?.roundsLost ?? 0 }}</p>
-                  <p class="text-[10px] uppercase text-gray-500">Lost</p>
+                <div class="rounded-xl bg-rose-500/15 p-2">
+                  <p class="text-base font-medium text-rose-300">{{ user()?.roundsLost ?? 0 }}</p>
+                  <p class="text-[10px] uppercase tracking-wider text-white/50">Lost</p>
                 </div>
               </div>
 
-              <div class="my-4 border-t border-white/10"></div>
+              <div class="my-3.5 border-t border-white/10"></div>
 
               <div class="space-y-2">
                 <button
+                  type="button"
                   (click)="startEditProfile()"
-                  class="w-full rounded-lg border border-white/10 px-4 py-2 text-left text-sm font-semibold text-gray-200 hover:bg-white/5"
+                  class="liquid-glass w-full rounded-xl px-4 py-2 text-left text-sm font-medium text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   ✎ Edit Profile
                 </button>
-
                 <button
+                  type="button"
                   (click)="logout()"
-                  class="w-full rounded-lg bg-red-500/10 px-4 py-2 text-left text-sm font-semibold text-red-400 hover:bg-red-500/20"
+                  class="w-full rounded-xl border border-rose-400/30 bg-rose-500/15 px-4 py-2 text-left text-sm font-medium text-rose-200 hover:bg-rose-500/25 transition-colors cursor-pointer"
                 >
-                  ↪ Logout
+                  ↪ Log out
                 </button>
               </div>
             } @else {
-              <!-- Edit Profile Form -->
-              <h3 class="mb-3 font-bold text-white">Edit Profile</h3>
+              <h3 class="mb-3 font-medium">Edit Profile</h3>
               <form (ngSubmit)="saveProfile()" class="space-y-3">
                 <div>
-                  <label class="mb-1 block text-xs text-gray-400">Display Name</label>
+                  <label class="mb-1 block text-xs text-white/65">Display Name</label>
                   <input
                     type="text"
                     name="displayName"
                     [(ngModel)]="editDisplayName"
-                    class="w-full rounded-lg border border-white/10 bg-[#101014] px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                    class="glass-input"
                   />
                 </div>
                 <div>
-                  <label class="mb-1 block text-xs text-gray-400">Email</label>
+                  <label class="mb-1 block text-xs text-white/65">Email</label>
                   <input
                     type="email"
                     name="email"
                     [(ngModel)]="editEmail"
-                    class="w-full rounded-lg border border-white/10 bg-[#101014] px-3 py-2 text-sm text-white outline-none focus:border-purple-500"
+                    class="glass-input"
                   />
                 </div>
 
                 @if (profileError()) {
-                  <p class="text-xs text-red-400">{{ profileError() }}</p>
+                  <p class="text-xs text-rose-300">{{ profileError() }}</p>
                 }
 
                 <div class="flex gap-2">
                   <button
                     type="submit"
                     [disabled]="isSavingProfile()"
-                    class="flex-1 rounded-lg bg-purple-600 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+                    class="glass-cta-white flex-1 py-2 text-sm cursor-pointer"
                   >
                     {{ isSavingProfile() ? 'Saving...' : 'Save' }}
                   </button>
                   <button
                     type="button"
                     (click)="cancelEditProfile()"
-                    class="rounded-lg border border-white/10 px-3 py-2 text-sm text-gray-300 hover:bg-white/5"
+                    class="liquid-glass rounded-full px-3.5 py-2 text-sm text-white hover:bg-white/10 cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -131,56 +148,93 @@
         }
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- Main Content -->
-  <main class="mx-auto max-w-6xl px-6 py-12">
-    <!-- Welcome Section -->
-    <div class="mb-10">
-      <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-purple-400">
-        Welcome to the arena
-      </p>
+  <!-- Workspace Container -->
+  <main class="mx-auto max-w-6xl px-5 sm:px-8 pt-4">
+    <!-- Hero Greeting -->
+    <section class="lg-enter lg-d1 mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+      <div>
+        <div class="liquid-glass mb-3 inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs text-white/80">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span>{{ activeSlide().titleLine1.replace(' /', '') }} · {{ selectedMaxPlayers() }}P Table Ready</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-tight text-white">
+          Welcome, {{ user()?.displayName || user()?.username || 'Player' }}
+        </h1>
+        <p class="mt-2 max-w-xl text-sm leading-relaxed text-white/60">
+          {{ activeSlide().spec }}. Create a private 6-character code table for your friends or join
+          an open public room below.
+        </p>
+        @if (isLoading()) {
+          <p class="mt-2 text-xs text-white/45">Syncing profile...</p>
+        }
+      </div>
 
-      <h2 class="text-4xl font-bold">
-        Ready to Play, {{ user()?.displayName || user()?.username || 'Player' }}?
-      </h2>
+      <div class="flex items-center gap-2.5">
+        <a
+          routerLink="/"
+          class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-white/5 transition-colors"
+        >
+          Hero View
+        </a>
+        <button
+          type="button"
+          (click)="loadPublicRooms()"
+          class="liquid-glass rounded-full px-4 py-2 text-xs sm:text-sm font-medium text-white hover:bg-white/5 transition-colors cursor-pointer"
+        >
+          ⟳ Refresh Tables
+        </button>
+      </div>
+    </section>
 
-      <p class="mt-3 text-gray-400">Create a room or join your friends to start playing.</p>
+    <!-- Alerts -->
+    @if (successMessage()) {
+      <div class="lg-enter mb-6 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 p-4 text-sm text-emerald-200">
+        {{ successMessage() }}
+      </div>
+    }
+    @if (errorMessage()) {
+      <div class="lg-enter mb-6 rounded-2xl border border-rose-400/35 bg-rose-500/15 p-4 text-sm text-rose-200">
+        {{ errorMessage() }}
+      </div>
+    }
 
-      @if (isLoading()) {
-        <p class="mt-3 text-sm text-gray-500">Loading profile...</p>
-      }
-    </div>
-
-    <!-- Active Tables for Current User -->
+    <!-- Active Tables -->
     @if (myRooms().length > 0) {
-      <div class="mb-8 rounded-2xl border border-purple-500/30 bg-purple-500/10 p-6">
-        <h3 class="mb-3 text-lg font-bold text-purple-200">Your Active Tables</h3>
+      <section class="lg-enter lg-d1 liquid-glass-surface mb-6 rounded-3xl p-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="text-lg font-medium">Your Active Tables</h2>
+          <span class="liquid-glass rounded-full px-3 py-1 text-xs text-white/80">
+            {{ myRooms().length }} active
+          </span>
+        </div>
+
         <div class="grid gap-3 md:grid-cols-2">
           @for (room of myRooms(); track room.roomId) {
-            <div
-              class="flex items-center justify-between rounded-xl border border-white/10 bg-[#101014] p-4"
-            >
+            <div class="liquid-glass flex items-center justify-between gap-3 rounded-2xl p-4">
               <div>
-                <p class="font-semibold">
+                <p class="font-medium text-white">
                   Room {{ room.roomCode }}
-                  <span class="ml-2 text-xs text-gray-400">({{ room.roomType }})</span>
+                  <span class="ml-1.5 text-xs text-white/55">({{ room.roomType }})</span>
                 </p>
-                <p class="text-xs text-gray-400">
-                  {{ room.currentPlayers }}/{{ room.maxPlayers }} players ·
+                <p class="mt-0.5 text-xs text-white/60">
+                  {{ gameLabel(room.gameType) }} · {{ room.currentPlayers }}/{{ room.maxPlayers }} players ·
                   {{ room.status === 'PLAYING' ? 'In game' : 'Waiting' }}
                 </p>
               </div>
               <div class="flex gap-2">
                 <button
+                  type="button"
                   (click)="openRoom(room)"
-                  class="rounded-lg bg-purple-600 px-3 py-2 text-sm font-semibold hover:opacity-90"
+                  class="glass-cta-white px-4 py-1.5 text-xs cursor-pointer"
                 >
                   {{ room.status === 'PLAYING' ? 'Rejoin Game' : 'Open' }}
                 </button>
                 <button
+                  type="button"
                   (click)="leaveMyRoom(room)"
-                  class="rounded-lg border border-white/10 px-3 py-2 text-sm text-gray-300 hover:bg-white/5"
+                  class="liquid-glass rounded-full px-3 py-1.5 text-xs text-white/80 hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   Leave
                 </button>
@@ -188,53 +242,56 @@
             </div>
           }
         </div>
-      </div>
+      </section>
     }
 
-    <!-- Success and Error Messages -->
-    @if (successMessage()) {
-      <div class="mb-6 rounded-xl border border-green-500/30 bg-green-500/10 p-4 text-green-400">
-        {{ successMessage() }}
-      </div>
-    }
-
-    @if (errorMessage()) {
-      <div class="mb-6 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-400">
-        {{ errorMessage() }}
-      </div>
-    }
-
-    <!-- Game Actions -->
+    <!-- Create & Join Grid -->
     <div class="grid gap-6 md:grid-cols-2">
       <!-- Create Room -->
-      <div class="rounded-2xl border border-white/10 bg-[#1b1b22] p-8">
-        <div
-          class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-purple-500/10 text-3xl"
-        >
-          🎮
-        </div>
-
-        <h3 class="text-2xl font-bold">Create Room</h3>
-
-        <p class="mt-2 text-sm text-gray-400">
-          Create a private or public room (2–6 players) and invite your friends.
+      <section class="lg-enter lg-d2 liquid-glass-surface glass-card-hover rounded-3xl p-6 sm:p-7">
+        <span class="text-xs font-medium uppercase tracking-wider text-white/50">Host Table</span>
+        <h2 class="mt-1 text-2xl font-medium">Create Room</h2>
+        <p class="mt-1 text-sm text-white/60">
+          Choose your game mode and seat limit (up to 6 players).
         </p>
 
-        <!-- Max Players Selector -->
-        <div class="mt-5">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Table Size (up to 6 players)
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          @for (g of gameOptions; track g.type) {
+            <button
+              type="button"
+              (click)="selectGameType(g.type)"
+              class="rounded-2xl p-3 text-left transition-all cursor-pointer"
+              [class]="
+                selectedGameType() === g.type
+                  ? 'bg-white text-black shadow-lg'
+                  : 'liquid-glass text-white hover:bg-white/10'
+              "
+            >
+              <p class="text-sm font-medium">{{ g.icon }} {{ g.label }}</p>
+              <p
+                class="mt-0.5 text-[11px]"
+                [class]="selectedGameType() === g.type ? 'text-black/65' : 'text-white/55'"
+              >
+                {{ g.desc }}
+              </p>
+            </button>
+          }
+        </div>
+
+        <div class="mt-4">
+          <p class="mb-2 text-xs font-medium uppercase tracking-wider text-white/55">
+            Table Size ({{ selectedGameType() === 'TIEN_LEN' ? '2–4' : '2–6' }} players)
           </p>
           <div class="flex gap-2">
-            @for (count of seatOptions; track count) {
+            @for (count of availableSeatOptions(); track count) {
               <button
                 type="button"
                 (click)="selectMaxPlayers(count)"
-                class="flex-1 rounded-lg border py-2 text-sm font-semibold transition"
+                class="flex-1 rounded-full py-2 text-xs font-medium transition-colors cursor-pointer"
                 [class]="
                   selectedMaxPlayers() === count
-                    ? 'border-purple-400 bg-purple-600/30 text-white'
-                    : 'border-white/10 bg-[#101014] text-gray-400 hover:bg-white/5'
+                    ? 'bg-white text-black'
+                    : 'liquid-glass text-white/80 hover:bg-white/10'
                 "
               >
                 {{ count }}P
@@ -243,104 +300,99 @@
           </div>
         </div>
 
-        <!-- Private Room -->
         <button
+          type="button"
           (click)="createRoom('PRIVATE')"
           [disabled]="isCreatingRoom()"
-          class="mt-5 w-full rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 py-3 font-semibold hover:opacity-90 disabled:opacity-50"
+          class="glass-cta-white mt-5 w-full py-3 text-sm cursor-pointer"
         >
-          {{ isCreatingRoom() ? 'Creating...' : 'Create Private Room' }}
+          {{ isCreatingRoom() ? 'Creating...' : 'Create Private Room (Code)' }}
         </button>
 
-        <!-- Public Room -->
         <button
+          type="button"
           (click)="createRoom('PUBLIC')"
           [disabled]="isCreatingRoom()"
-          class="mt-3 w-full rounded-xl border border-indigo-500/40 bg-indigo-500/10 py-3 font-semibold text-indigo-300 hover:bg-indigo-500/20 disabled:opacity-50"
+          class="liquid-glass mt-2.5 w-full rounded-full py-3 text-sm font-medium text-white hover:bg-white/10 transition-colors disabled:opacity-45 cursor-pointer"
         >
           {{ isCreatingRoom() ? 'Creating...' : 'Create Public Room' }}
         </button>
-      </div>
+      </section>
 
-      <!-- Join Room -->
-      <div class="rounded-2xl border border-white/10 bg-[#1b1b22] p-8">
-        <div
-          class="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-500/10 text-3xl"
-        >
-          🚪
-        </div>
+      <!-- Join + Info -->
+      <div class="flex flex-col gap-6">
+        <section class="lg-enter lg-d3 liquid-glass-surface glass-card-hover rounded-3xl p-6 sm:p-7">
+          <span class="text-xs font-medium uppercase tracking-wider text-white/50">Private Code</span>
+          <h2 class="mt-1 text-2xl font-medium">Join Room</h2>
+          <p class="mt-1 text-sm text-white/60">
+            Enter a 6-character code shared by your room host.
+          </p>
 
-        <h3 class="text-2xl font-bold">Join Room</h3>
+          <input
+            #roomCodeInput
+            type="text"
+            maxlength="6"
+            placeholder="ENTER CODE (E.G. ABC123)"
+            (keyup.enter)="joinPrivateRoom(roomCodeInput.value)"
+            class="glass-input mt-4 uppercase tracking-widest font-medium"
+          />
 
-        <p class="mt-2 text-sm text-gray-400">Enter a 6-character room code to join your friends.</p>
+          <button
+            type="button"
+            (click)="joinPrivateRoom(roomCodeInput.value)"
+            [disabled]="isJoiningRoom()"
+            class="glass-cta-white mt-3 w-full py-3 text-sm cursor-pointer"
+          >
+            {{ isJoiningRoom() ? 'Joining...' : 'Join Private Room' }}
+          </button>
+        </section>
 
-        <input
-          #roomCodeInput
-          type="text"
-          maxlength="6"
-          placeholder="Enter room code"
-          (keyup.enter)="joinPrivateRoom(roomCodeInput.value)"
-          class="mt-6 w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 text-white uppercase outline-none focus:border-purple-500"
-        />
-
-        <button
-          (click)="joinPrivateRoom(roomCodeInput.value)"
-          [disabled]="isJoiningRoom()"
-          class="mt-3 w-full rounded-xl border border-purple-500/40 bg-purple-500/10 py-3 font-semibold text-purple-300 hover:bg-purple-500/20 disabled:opacity-50"
-        >
-          {{ isJoiningRoom() ? 'Joining...' : 'Join Private Room' }}
-        </button>
+        <section class="lg-enter lg-d4 liquid-glass-surface rounded-3xl p-6 sm:p-7 flex-1">
+          <span class="text-xs font-medium uppercase tracking-wider text-white/50">Synced Arena</span>
+          <h3 class="mt-1 text-lg font-medium">About Khmer Card Arena</h3>
+          <p class="mt-2 text-sm leading-relaxed text-white/60">
+            Compete directly against friends or arena bots across Pok Deng, Tien Len, Khmer Dice,
+            and Baccarat with live STOMP WebSocket turn timers and automatic chip settlement.
+          </p>
+        </section>
       </div>
     </div>
 
     <!-- Public Rooms -->
-    <div class="mt-10 rounded-2xl border border-white/10 bg-[#1b1b22] p-6">
+    <section class="lg-enter lg-d4 liquid-glass-surface mt-6 rounded-3xl p-6 sm:p-7">
       <div class="mb-4 flex items-center justify-between">
-        <h3 class="text-xl font-bold">Public Tables</h3>
-        <button
-          (click)="loadPublicRooms()"
-          class="rounded-lg border border-white/10 px-3 py-1 text-sm text-gray-300 hover:bg-white/5"
-        >
-          ⟳ Refresh
-        </button>
+        <div>
+          <span class="text-xs font-medium uppercase tracking-wider text-white/50">Live Browser</span>
+          <h2 class="text-xl font-medium">Public Tables</h2>
+        </div>
+        <span class="text-xs text-white/55">{{ publicRooms().length }} open</span>
       </div>
 
       @if (publicRooms().length === 0) {
-        <p class="text-sm text-gray-500">No public tables right now. Create one!</p>
+        <p class="text-sm text-white/55">No public tables right now. Create one above!</p>
       }
 
       <div class="grid gap-3 md:grid-cols-2">
         @for (room of publicRooms(); track room.roomId) {
-          <div
-            class="flex items-center justify-between rounded-xl border border-white/10 bg-[#101014] p-4"
-          >
+          <div class="liquid-glass flex items-center justify-between gap-3 rounded-2xl p-4">
             <div>
-              <p class="font-semibold">{{ room.hostName }}'s table</p>
-              <p class="text-xs text-gray-500">
-                Baccarat · {{ room.currentPlayers }}/{{ room.maxPlayers }} players ·
+              <p class="font-medium text-white">{{ room.hostName }}'s table</p>
+              <p class="mt-0.5 text-xs text-white/60">
+                {{ gameLabel(room.gameType) }} · {{ room.currentPlayers }}/{{ room.maxPlayers }} players ·
                 {{ room.status === 'PLAYING' ? 'In game' : 'Waiting' }}
               </p>
             </div>
             <button
+              type="button"
               (click)="joinPublicRoom(room)"
               [disabled]="isJoiningRoom()"
-              class="rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold hover:opacity-90 disabled:opacity-50"
+              class="glass-cta-white px-5 py-2 text-xs sm:text-sm cursor-pointer"
             >
               Join
             </button>
           </div>
         }
       </div>
-    </div>
-
-    <!-- Information -->
-    <div class="mt-10 rounded-2xl border border-white/10 bg-[#1b1b22] p-6">
-      <h3 class="font-semibold">About Khmer Card Arena</h3>
-
-      <p class="mt-2 text-sm leading-6 text-gray-400">
-        Play Baccarat with your friends in private or public rooms. Bet virtual chips on Player,
-        Banker or Tie, and compete against friends and bots.
-      </p>
-    </div>
+    </section>
   </main>
 </div>

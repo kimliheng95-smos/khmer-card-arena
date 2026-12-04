@@ -1,44 +1,43 @@
 import { Routes } from '@angular/router';
 
-import { Login } from './features/auth/login/login';
-import { Register } from './features/auth/register/register';
-import { Lobby } from './features/lobby/lobby/lobby';
-
 import { authGuard } from './core/guards/auth-guard';
-import { RoomLobby } from './features/room/room-lobby/room-lobby';
-import { GameTable } from './features/game/game-table/game-table';
 
 export const routes: Routes = [
   {
     path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
+    loadComponent: () =>
+      import('./features/home/home-hero/home-hero').then((m) => m.HomeHero),
   },
   {
     path: 'login',
-    component: Login,
+    loadComponent: () =>
+      import('./features/auth/login/login').then((m) => m.Login),
   },
   {
     path: 'register',
-    component: Register,
+    loadComponent: () =>
+      import('./features/auth/register/register').then((m) => m.Register),
   },
   {
     path: 'lobby',
-    component: Lobby,
+    loadComponent: () =>
+      import('./features/lobby/lobby/lobby').then((m) => m.Lobby),
     canActivate: [authGuard],
   },
   {
     path: 'room/:roomId',
-    component: RoomLobby,
+    loadComponent: () =>
+      import('./features/room/room-lobby/room-lobby').then((m) => m.RoomLobby),
     canActivate: [authGuard],
   },
   {
     path: 'game/:roomId',
-    component: GameTable,
+    loadComponent: () =>
+      import('./features/game/game-container/game-container').then((m) => m.GameContainer),
     canActivate: [authGuard],
   },
   {
     path: '**',
-    redirectTo: 'login',
+    redirectTo: '',
   },
 ];

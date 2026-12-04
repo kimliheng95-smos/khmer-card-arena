@@ -314,4 +314,75 @@ class GameFlowIntegrationTest {
         assertEquals("RESULT", dealtEarly.get("phase").asString());
         assertEquals(200, send("POST", "/api/games/" + roomId + "/stop", erin, null).statusCode());
     }
+
+    @Test
+    void dicePokDengAndTienLenEndToEnd() throws Exception {
+        String p1 = registerAndLogin("pvphost");
+        String p2 = registerAndLogin("pvpfriend");
+
+        // 1. Dice room: create, join, bet SMALL + ODD, ready -> rolls 3 dice & settles
+        JsonNode diceRoom = json.readTree(send("POST", "/api/rooms/create", p1,
+                "{\"roomType\":\"PUBLIC\",\"maxPlayers\":6,\"gameType\":\"DICE\"}").body());
+        long diceId = diceRoom.get("roomId").asLong();
+        assertEquals("DICE", diceRoom.get("gameType").asString());
+        assertEquals(200, send("POST", "/api/rooms/join/public/" + diceId, p2, null).statusCode());
+        assertEquals(200, send("POST", "/api/games/" + diceId + "/start", p1, "{\"fillBots\":true}").statusCode());
+        assertEquals(200, send("POST", "/api/games/" + diceId + "/bet", p1, "{\"betType\":\"SMALL\",\"amount\":100}").statusCode());
+        assertEquals(200, send("POST", "/api/games/" + diceId + "/bet", p2, "{\"betType\":\"BIG\",\"amount\":100}").statusCode());
+        assertEquals(200, send("POST", "/api/games/" + diceId + "/ready", p1, null).statusCode());
+        JsonNode diceDone = json.readTree(send("POST", "/api/games/" + diceId + "/ready", p2, null).body());
+        assertEquals("RESULT", diceDone.get("phase").asString());
+        assertNotNull(diceDone.get("roll"));
+        assertTrue(diceDone.get("roll").get("total").asInt() >= 3);
+        assertEquals(200, send("POST", "/api/games/" + diceId + "/stop", p1, null).statusCode());
+
+        // 2. Pok Deng PvP room: each friend sees own cards, opponent's cards hidden until showdown
+        JsonNode pdRoom = json.readTree(send("POST", "/api/rooms/create", p1,
+                "{\"roomType\":\"PRIVATE\",\"maxPlayers\":4,\"gameType\":\"POK_DENG\"}").body());
+        long pdId = pdRoom.get("roomId").asLong();
+        assertEquals(200, send("POST", "/api/rooms/join/private", p2,
+                "{\"roomCode\":\"" + pdRoom.get("roomCode").asString() + "\"}").statusCode());
+        assertEquals(200, send("POST", "/api/games/" + pdId + "/start", p1, "{\"fillBots\":false}").statusCode());
+
+        JsonNode p1State = json.readTree(send("GET", "/api/games/" + pdId + "/state", p1, null).body());
+        assertEquals("POK_DENG", p1State.get("gameType").asString());
+        assertFalse(p1State.get("seats").get(0).get("hand").isNull());
+        assertTrue(p1State.get("seats").get(1).get("hand").isNull(), "p2 hand must stay secret");
+
+        if ("ACTION".equals(p1State.get("phase").asString())) {
+            send("POST", "/api/games/" + pdId + "/pokdeng/stand", p1, null);
+            send("POST", "/api/games/" + pdId + "/pokdeng/stand", p2, null);
+        }
+        JsonNode pdShowdown = json.readTree(send("GET", "/api/games/" + pdId + "/state", p1, null).body());
+        assertEquals("RESULT", pdShowdown.get("phase").asString());
+        assertFalse(pdShowdown.get("seats").get(1).get("hand").isNull(), "showdown reveals all hands");
+        assertEquals(200, send("POST", "/api/games/" + pdId + "/stop", p1, null).statusCode());
+
+        // 3. Tien Len PvP room: maxPlayers capped at 4, deals 13 cards each, starter can play lowest card
+        assertEquals(400, send("POST", "/api/rooms/create", p1,
+                "{\"roomType\":\"PRIVATE\",\"maxPlayers\":6,\"gameType\":\"TIEN_LEN\"}").statusCode());
+        JsonNode tlRoom = json.readTree(send("POST", "/api/rooms/create", p1,
+                "{\"roomType\":\"PRIVATE\",\"maxPlayers\":2,\"gameType\":\"TIEN_LEN\"}").body());
+        long tlId = tlRoom.get("roomId").asLong();
+        assertEquals(200, send("POST", "/api/rooms/join/private", p2,
+                "{\"roomCode\":\"" + tlRoom.get("roomCode").asString() + "\"}").statusCode());
+        assertEquals(200, send("POST", "/api/games/" + tlId + "/start", p1, "{\"fillBots\":false}").statusCode());
+
+        JsonNode tlP1 = json.readTree(send("GET", "/api/games/" + tlId + "/state", p1, null).body());
+        assertEquals("TIEN_LEN", tlP1.get("gameType").asString());
+        assertEquals(13, tlP1.get("seats").get(0).get("hand").size());
+        assertTrue(tlP1.get("seats").get(1).get("hand").isNull());
+        int turn = tlP1.get("currentTurnIndex").asInt();
+        String starterToken = (turn == 0) ? p1 : p2;
+        JsonNode starterState = json.readTree(send("GET", "/api/games/" + tlId + "/state", starterToken, null).body());
+        JsonNode firstCard = starterState.get("seats").get(turn).get("hand").get(0);
+        String playBody = "{\"cards\":[{\"rank\":\"" + firstCard.get("rank").asString()
+                + "\",\"suit\":\"" + firstCard.get("suit").asString() + "\"}]}";
+        HttpResponse<String> played = send("POST", "/api/games/" + tlId + "/tienlen/play", starterToken, playBody);
+        assertEquals(200, played.statusCode(), played.body());
+        JsonNode afterPlay = json.readTree(played.body());
+        assertEquals(1, afterPlay.get("tableCards").size());
+        assertEquals(12, afterPlay.get("seats").get(turn).get("cardCount").asInt());
+        assertEquals(200, send("POST", "/api/games/" + tlId + "/stop", p1, null).statusCode());
+    }
 }

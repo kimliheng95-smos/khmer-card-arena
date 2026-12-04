@@ -1,28 +1,27 @@
-<div class="min-h-screen bg-[#101014] text-white">
+<div class="min-h-screen w-full text-white pb-10">
   <!-- Top bar -->
-  <header class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
+  <header class="lg-enter flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 sm:px-8 py-4 backdrop-blur-sm">
     <div class="flex items-center gap-3">
-      <div
-        class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-700 text-xl"
-      >
-        🃏
+      <div class="liquid-glass flex h-10 w-10 items-center justify-center rounded-2xl text-lg">
+        ♦
       </div>
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <h1 class="text-lg font-bold leading-tight">Baccarat</h1>
+          <h1 class="text-lg font-medium leading-tight">Baccarat</h1>
           @if (room()) {
-            <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs font-semibold text-purple-300">
+            <span class="liquid-glass rounded-full px-2.5 py-0.5 text-xs font-medium text-white/85">
               {{ room()!.roomType }} · {{ room()!.roomCode }}
             </span>
             <button
+              type="button"
               (click)="copyRoomCode()"
-              class="text-xs text-purple-400 underline hover:text-purple-200"
+              class="text-xs text-white/75 underline underline-offset-2 hover:text-white cursor-pointer"
             >
               {{ copiedCode() ? 'Copied!' : 'Copy code' }}
             </button>
           }
         </div>
-        <p class="text-xs text-gray-500">
+        <p class="text-xs text-white/55">
           Round {{ state()?.roundNumber ?? 0 }} · Shoe {{ state()?.shoeRemaining ?? 0 }} cards ·
           Players {{ humanSeatCount() }}/{{ room()?.maxPlayers ?? 6 }}
         </p>
@@ -31,47 +30,52 @@
 
     <div class="flex flex-wrap items-center gap-2">
       <span
-        class="rounded-full px-3 py-1 text-xs font-semibold"
-        [class]="connected() ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'"
+        class="liquid-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium"
+        [class]="connected() ? 'text-emerald-300' : 'text-rose-300'"
       >
-        {{ connected() ? '● LIVE' : '● RECONNECTING' }}
+        <span class="h-1.5 w-1.5 rounded-full" [class]="connected() ? 'bg-emerald-400' : 'bg-rose-400'"></span>
+        {{ connected() ? 'LIVE' : 'RECONNECTING' }}
       </span>
 
-      <div class="rounded-xl border border-yellow-500/20 bg-yellow-500/10 px-4 py-2 text-yellow-400">
+      <div class="liquid-glass rounded-full px-4 py-1.5 text-sm font-medium text-amber-300">
         🪙 {{ (mySeat()?.chips ?? 0) | number }}
         @if (myBetTotal() > 0) {
-          <span class="ml-2 text-xs text-yellow-200/80">(Bet: {{ myBetTotal() | number }})</span>
+          <span class="ml-2 text-xs text-white/70">(Bet: {{ myBetTotal() | number }})</span>
         }
       </div>
 
       <button
+        type="button"
         (click)="toggleSound()"
         title="Toggle sound"
-        class="rounded-xl border border-white/10 px-3 py-2 text-sm text-gray-300 hover:bg-white/5"
+        class="liquid-glass rounded-full px-3 py-1.5 text-sm text-white hover:bg-white/10 transition-colors cursor-pointer"
       >
         {{ soundEnabled() ? '🔊' : '🔇' }}
       </button>
 
       <button
+        type="button"
         (click)="toggleRules()"
-        class="rounded-xl border border-white/10 px-3 py-2 text-sm text-gray-300 hover:bg-white/5"
+        class="liquid-glass rounded-full px-3.5 py-1.5 text-xs sm:text-sm text-white hover:bg-white/10 transition-colors cursor-pointer"
       >
         ? Rules
       </button>
 
       @if (isHost()) {
         <button
+          type="button"
           (click)="stopGame()"
           [disabled]="busy()"
-          class="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-300 hover:bg-red-500/20 disabled:opacity-50"
+          class="liquid-glass rounded-full px-4 py-1.5 text-xs sm:text-sm font-medium text-rose-200 hover:bg-rose-500/20 disabled:opacity-45 cursor-pointer"
         >
           End Game
         </button>
       }
       <button
+        type="button"
         (click)="leave()"
         [disabled]="busy()"
-        class="rounded-xl border border-white/10 px-4 py-2 text-sm text-gray-300 hover:bg-white/5 disabled:opacity-50"
+        class="liquid-glass rounded-full px-4 py-1.5 text-xs sm:text-sm text-white/85 hover:bg-white/10 disabled:opacity-45 cursor-pointer"
       >
         Leave Table
       </button>
@@ -79,8 +83,8 @@
   </header>
 
   @if (errorMessage()) {
-    <div class="mx-auto mt-4 max-w-6xl px-6">
-      <div class="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-400">
+    <div class="mx-auto mt-4 max-w-6xl px-5 sm:px-8">
+      <div class="rounded-2xl border border-rose-400/35 bg-rose-500/15 p-3 text-sm text-rose-200">
         {{ errorMessage() }}
       </div>
     </div>
@@ -88,23 +92,26 @@
 
   <!-- Rules Modal -->
   @if (showRules()) {
-    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
-      <div class="max-w-lg rounded-2xl border border-white/10 bg-[#1b1b22] p-6 shadow-2xl">
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm" (click)="toggleRules()">
+      <div class="lg-modal-in liquid-glass-surface max-w-lg rounded-3xl p-6 sm:p-7" (click)="$event.stopPropagation()">
         <div class="mb-4 flex items-center justify-between">
-          <h2 class="text-xl font-bold">Baccarat Rules (Punto Banco)</h2>
-          <button (click)="toggleRules()" class="text-sm text-gray-400 hover:text-white">✕</button>
+          <h2 class="text-xl font-medium">Baccarat Rules (Punto Banco)</h2>
+          <button type="button" (click)="toggleRules()" class="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-sm text-white/80 hover:text-white cursor-pointer">
+            ✕
+          </button>
         </div>
-        <ul class="space-y-2 text-sm text-gray-300">
-          <li>• <strong>Card values:</strong> Ace = 1, 2–9 = face value, 10/J/Q/K = 0. Hand total is sum mod 10.</li>
-          <li>• <strong>Natural:</strong> Either hand with 8 or 9 stops immediately.</li>
-          <li>• <strong>Drawing:</strong> Player draws on 0–5 and stands on 6–7. Banker follows official Punto Banco third-card rules.</li>
-          <li>• <strong>Payouts:</strong> Player pays 1:1, Banker pays 0.95:1 (5% commission), Tie pays 8:1.</li>
-          <li>• <strong>Push:</strong> On a Tie, Player and Banker bets are returned.</li>
-          <li>• <strong>Ready / Deal Now:</strong> When all human players click Ready (or the host clicks Deal Now), cards deal immediately.</li>
+        <ul class="space-y-2 text-sm text-white/75">
+          <li>• <strong class="text-white">Card values:</strong> Ace = 1, 2–9 = face value, 10/J/Q/K = 0. Hand total is sum mod 10.</li>
+          <li>• <strong class="text-white">Natural:</strong> Either hand with 8 or 9 stops immediately.</li>
+          <li>• <strong class="text-white">Drawing:</strong> Player draws on 0–5 and stands on 6–7. Banker follows official Punto Banco third-card rules.</li>
+          <li>• <strong class="text-white">Payouts:</strong> Player pays 1:1, Banker pays 0.95:1 (5% commission), Tie pays 8:1.</li>
+          <li>• <strong class="text-white">Push:</strong> On a Tie, Player and Banker bets are returned.</li>
+          <li>• <strong class="text-white">Ready / Deal Now:</strong> When all human players click Ready (or the host clicks Deal Now), cards deal immediately.</li>
         </ul>
         <button
+          type="button"
           (click)="toggleRules()"
-          class="mt-5 w-full rounded-xl bg-purple-600 py-2 font-semibold hover:opacity-90"
+          class="glass-cta-white mt-5 w-full py-2.5 text-sm cursor-pointer"
         >
           Got it
         </button>
@@ -112,13 +119,12 @@
     </div>
   }
 
-  <main class="mx-auto grid max-w-6xl gap-6 px-6 py-6 lg:grid-cols-[1fr_300px]">
+  <main class="mx-auto grid max-w-6xl gap-6 px-5 sm:px-8 py-6 lg:grid-cols-[1fr_300px]">
     <!-- Table -->
     <section>
-      <div class="felt rounded-3xl border border-emerald-900/60 p-6 shadow-2xl">
-        <!-- Phase / timer -->
+      <div class="lg-enter lg-d1 liquid-glass-felt rounded-3xl p-6">
         <div class="mb-6 flex items-center justify-between">
-          <div class="text-sm font-semibold uppercase tracking-widest text-emerald-200/80">
+          <div class="text-xs font-medium uppercase tracking-widest text-emerald-200">
             @if (phase() === 'BETTING') {
               Place your bets
             } @else if (phase() === 'RESULT') {
@@ -134,12 +140,8 @@
 
           @if (phase() === 'BETTING' || (phase() === 'RESULT' && revealFinished())) {
             <div
-              class="flex h-12 w-12 items-center justify-center rounded-full border-2 text-lg font-bold"
-              [class]="
-                phase() === 'BETTING' && secondsLeft() <= 5
-                  ? 'border-red-400 text-red-300'
-                  : 'border-emerald-200/60 text-emerald-100'
-              "
+              class="liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-base font-medium"
+              [class]="phase() === 'BETTING' && secondsLeft() <= 5 ? 'text-rose-300' : 'text-white'"
             >
               {{ secondsLeft() }}
             </div>
@@ -152,7 +154,7 @@
             <div class="text-center">
               <div class="mb-3 flex items-center justify-center gap-3">
                 <h3
-                  class="text-xl font-extrabold tracking-wider"
+                  class="text-xl font-semibold tracking-wider"
                   [class]="side === 'P' ? 'text-sky-300' : 'text-rose-300'"
                 >
                   {{ side === 'P' ? 'PLAYER' : 'BANKER' }}
@@ -186,7 +188,10 @@
                           </div>
                         </div>
                       } @else {
-                        <div class="card back"></div>
+                        <div
+                          class="card back deal-back"
+                          [style.animation-delay]="(slot * 120 + (side === 'B' ? 60 : 0)) + 'ms'"
+                        ></div>
                       }
                     }
                   }
@@ -202,7 +207,7 @@
         <!-- Result banner -->
         @if (revealFinished() && round()) {
           <div
-            class="mx-auto mt-6 max-w-md rounded-2xl border px-6 py-4 text-center banner-pop"
+            class="mx-auto mt-6 max-w-md rounded-2xl border px-6 py-4 text-center banner-pop backdrop-blur-md"
             [class]="
               round()!.outcome === 'PLAYER'
                 ? 'border-sky-400/50 bg-sky-500/20'
@@ -211,21 +216,19 @@
                   : 'border-emerald-300/50 bg-emerald-400/20'
             "
           >
-            <p class="text-2xl font-extrabold tracking-wide">
+            <p class="text-2xl font-semibold tracking-wide">
               {{ outcomeLabel(round()!.outcome) }}
               @if (round()!.natural) {
-                <span class="ml-2 text-sm font-semibold text-yellow-300">NATURAL</span>
+                <span class="ml-2 text-sm font-medium text-amber-300">NATURAL</span>
               }
             </p>
-            <p class="mt-1 text-sm text-gray-300">
+            <p class="mt-1 text-sm text-white/75">
               {{ round()!.playerTotal }} – {{ round()!.bankerTotal }}
             </p>
             @if (myBetTotal() > 0) {
               <p
-                class="mt-2 text-lg font-bold"
-                [class]="
-                  myNet() > 0 ? 'text-green-300' : myNet() < 0 ? 'text-red-300' : 'text-gray-300'
-                "
+                class="mt-2 text-lg font-medium"
+                [class]="myNet() > 0 ? 'text-emerald-300' : myNet() < 0 ? 'text-rose-300' : 'text-white/70'"
               >
                 @if (myNet() > 0) {
                   You won +{{ myNet() | number }}
@@ -243,35 +246,37 @@
         <div class="mt-8 grid grid-cols-3 gap-3">
           @for (area of betAreas; track area.type) {
             <button
+              type="button"
               (click)="bet(area.type)"
               [disabled]="!canBet()"
-              class="bet-spot"
+              class="bet-spot cursor-pointer"
               [class.player]="area.type === 'PLAYER'"
               [class.banker]="area.type === 'BANKER'"
               [class.tie]="area.type === 'TIE'"
               [class.has-bet]="myBet(area.type) > 0"
               [class.winner]="revealFinished() && round()?.outcome === area.type"
             >
-              <span class="text-lg font-extrabold tracking-wider">{{ area.label }}</span>
-              <span class="text-xs opacity-80">{{ area.payout }}</span>
-              <span class="mt-2 text-sm font-semibold text-yellow-300">
+              <span class="text-lg font-semibold tracking-wider">{{ area.label }}</span>
+              <span class="text-xs opacity-75">{{ area.payout }}</span>
+              <span class="mt-2 text-sm font-medium text-amber-300">
                 @if (myBet(area.type) > 0) {
                   Your bet: {{ myBet(area.type) | number }}
                 } @else {
                   &nbsp;
                 }
               </span>
-              <span class="text-xs text-white/60">Table: {{ tableBet(area.type) | number }}</span>
+              <span class="text-xs text-white/55">Table: {{ tableBet(area.type) | number }}</span>
             </button>
           }
         </div>
 
-        <!-- Chips & round controls -->
+        <!-- Chips & controls -->
         <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           @for (value of chipValues; track value) {
             <button
+              type="button"
               (click)="selectChip(value)"
-              class="chip"
+              class="chip cursor-pointer"
               [class.selected]="selectedChip() === value"
               [attr.data-value]="value"
             >
@@ -283,41 +288,45 @@
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
           @if (hasLastBets() && myBetTotal() === 0) {
             <button
+              type="button"
               (click)="rebet()"
               [disabled]="!canBet()"
-              class="rounded-xl border border-yellow-400/40 bg-yellow-400/15 px-4 py-2 text-sm font-semibold text-yellow-200 hover:bg-yellow-400/25 disabled:opacity-40"
+              class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-amber-200 hover:bg-amber-400/20 disabled:opacity-40 cursor-pointer"
             >
               Rebet
             </button>
           }
           <button
+            type="button"
             (click)="clearBets()"
             [disabled]="!canBet() || myBetTotal() === 0"
-            class="rounded-xl border border-white/20 px-4 py-2 text-sm text-gray-200 hover:bg-white/10 disabled:opacity-40"
+            class="liquid-glass rounded-full px-4 py-2 text-sm text-white/85 hover:bg-white/10 disabled:opacity-40 cursor-pointer"
           >
             Clear bets
           </button>
 
           <button
+            type="button"
             (click)="ready()"
             [disabled]="!canBet() || !!mySeat()?.ready"
-            class="rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-4 py-2 text-sm font-semibold text-emerald-200 hover:bg-emerald-500/30 disabled:opacity-50"
+            class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-emerald-200 hover:bg-emerald-500/20 disabled:opacity-50 cursor-pointer"
           >
             {{ mySeat()?.ready ? '✓ Ready (waiting…)' : '✓ Ready' }}
           </button>
 
           @if (isHost()) {
             <button
+              type="button"
               (click)="dealNow()"
               [disabled]="!canBet()"
-              class="rounded-xl bg-amber-400 px-4 py-2 text-sm font-bold text-black hover:bg-amber-300 disabled:opacity-40"
+              class="glass-cta-white px-5 py-2 text-sm cursor-pointer"
             >
               Deal Now
             </button>
           }
         </div>
 
-        <p class="mt-4 text-center text-xs text-emerald-100/70">
+        <p class="mt-4 text-center text-xs text-white/60">
           @if (!mySeat() && phase() !== 'NOT_STARTED') {
             You are not seated yet – you will join at the start of the next round.
           } @else {
@@ -328,11 +337,9 @@
       </div>
 
       <!-- Bead plate -->
-      <div class="mt-6 rounded-2xl border border-white/10 bg-[#1b1b22] p-4">
+      <div class="lg-enter lg-d2 liquid-glass-surface mt-6 rounded-3xl p-4">
         <div class="mb-3 flex items-center justify-between">
-          <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400">
-            History
-          </h3>
+          <h3 class="text-xs font-medium uppercase tracking-widest text-white/55">History</h3>
           <div class="flex gap-4 text-xs">
             <span class="text-sky-300">Player {{ historyCounts().PLAYER }}</span>
             <span class="text-rose-300">Banker {{ historyCounts().BANKER }}</span>
@@ -348,41 +355,42 @@
     </section>
 
     <!-- Seats + Table Chat -->
-    <aside class="space-y-4">
+    <aside class="lg-enter lg-d2 space-y-4">
       <div class="space-y-3">
-        <h3 class="text-sm font-semibold uppercase tracking-widest text-gray-400">Players</h3>
+        <h3 class="text-xs font-medium uppercase tracking-widest text-white/55">Players</h3>
 
         @for (seat of seats(); track trackSeat($index, seat)) {
           <div
-            class="rounded-2xl border bg-[#1b1b22] p-4"
-            [class]="seat.userId === myUserId() && !seat.bot ? 'border-purple-500/50' : 'border-white/10'"
+            class="liquid-glass-surface rounded-2xl p-4"
+            [class.ring-1]="seat.userId === myUserId() && !seat.bot"
+            [class.ring-white/45]="seat.userId === myUserId() && !seat.bot"
           >
             <div class="flex items-center gap-3">
               <div
                 class="flex h-10 w-10 items-center justify-center rounded-full font-bold"
-                [class]="seat.bot ? 'bg-gray-600/40 text-gray-300' : 'bg-purple-500/20 text-purple-200'"
+                [class]="seat.bot ? 'bg-white/10 text-white/75' : 'bg-white text-black'"
               >
                 {{ seat.bot ? '🤖' : initial(seat) }}
               </div>
               <div class="min-w-0 flex-1">
-                <p class="truncate font-semibold">
+                <p class="truncate font-medium">
                   {{ seat.displayName }}
                   @if (seat.userId === myUserId() && !seat.bot) {
-                    <span class="text-xs text-purple-300">(you)</span>
+                    <span class="text-xs text-white/60">(you)</span>
                   }
                   @if (phase() === 'BETTING' && !seat.bot && seat.ready) {
-                    <span class="ml-1 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300">
+                    <span class="ml-1 rounded-full bg-white/15 px-2 py-0.5 text-[10px] text-emerald-300">
                       ✓ Ready
                     </span>
                   }
                 </p>
-                <p class="text-xs text-yellow-400">🪙 {{ seat.chips | number }}</p>
+                <p class="text-xs text-amber-300">🪙 {{ seat.chips | number }}</p>
               </div>
               @if (revealFinished() && seat.totalBet > 0) {
                 <span
-                  class="text-sm font-bold"
+                  class="text-sm font-semibold"
                   [class]="
-                    seat.lastNet > 0 ? 'text-green-400' : seat.lastNet < 0 ? 'text-red-400' : 'text-gray-400'
+                    seat.lastNet > 0 ? 'text-emerald-300' : seat.lastNet < 0 ? 'text-rose-300' : 'text-white/55'
                   "
                 >
                   {{ seat.lastNet > 0 ? '+' : '' }}{{ seat.lastNet | number }}
@@ -396,13 +404,13 @@
                   @let amount = seat.bets[type];
                   @if (amount) {
                     <span
-                      class="rounded-full px-2 py-1"
+                      class="rounded-full px-2.5 py-0.5"
                       [class]="
                         type === 'PLAYER'
-                          ? 'bg-sky-500/15 text-sky-300'
+                          ? 'bg-sky-500/20 text-sky-200'
                           : type === 'BANKER'
-                            ? 'bg-rose-500/15 text-rose-300'
-                            : 'bg-emerald-500/15 text-emerald-300'
+                            ? 'bg-rose-500/20 text-rose-200'
+                            : 'bg-emerald-500/20 text-emerald-200'
                       "
                     >
                       {{ type }} {{ amount | number }}
@@ -411,22 +419,22 @@
                 }
               </div>
             } @else if (phase() === 'BETTING') {
-              <p class="mt-2 text-xs text-gray-500">Thinking…</p>
+              <p class="mt-2 text-xs text-white/45">Thinking…</p>
             }
           </div>
         }
       </div>
 
       <!-- Table Chat -->
-      <div class="rounded-2xl border border-white/10 bg-[#1b1b22] p-4">
-        <div class="mb-2 flex items-center justify-between">
-          <h3 class="text-xs font-semibold uppercase tracking-widest text-gray-400">Table Chat</h3>
+      <div class="liquid-glass-surface rounded-3xl p-4">
+        <div class="mb-3 flex items-center justify-between border-b border-white/10 pb-2.5">
+          <h3 class="text-xs font-medium uppercase tracking-widest text-white/55">Table Chat</h3>
           <div class="flex gap-1">
             @for (emoji of quickReactions; track emoji) {
               <button
                 type="button"
                 (click)="sendChat(emoji)"
-                class="rounded bg-white/5 px-1.5 py-0.5 text-xs hover:bg-white/15"
+                class="rounded-lg bg-white/5 px-1.5 py-0.5 text-xs hover:bg-white/15 cursor-pointer"
               >
                 {{ emoji }}
               </button>
@@ -436,17 +444,12 @@
 
         <div class="mb-3 max-h-40 space-y-1.5 overflow-y-auto text-xs">
           @if (chatMessages().length === 0) {
-            <p class="text-gray-500">No messages yet.</p>
+            <p class="text-white/45">No messages yet.</p>
           }
           @for (msg of chatMessages(); track $index) {
-            <div>
-              <span
-                class="font-semibold"
-                [class]="msg.userId === myUserId() ? 'text-purple-300' : 'text-amber-300'"
-              >
-                {{ msg.displayName }}:
-              </span>
-              <span class="text-gray-200">{{ msg.text }}</span>
+            <div class="rounded-xl bg-white/5 px-2.5 py-1.5">
+              <span class="font-medium text-white">{{ msg.displayName }}:</span>
+              <span class="ml-1 text-white/75">{{ msg.text }}</span>
             </div>
           }
         </div>
@@ -458,12 +461,12 @@
             maxlength="200"
             [(ngModel)]="chatDraft"
             placeholder="Chat with friends…"
-            class="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#101014] px-3 py-1.5 text-xs text-white outline-none focus:border-purple-500"
+            class="glass-input py-1.5 text-xs"
           />
           <button
             type="submit"
             [disabled]="!chatDraft.trim()"
-            class="rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-semibold hover:opacity-90 disabled:opacity-40"
+            class="glass-cta-white px-3.5 py-1.5 text-xs shrink-0 cursor-pointer"
           >
             Send
           </button>

@@ -1,11 +1,14 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
+import { GameType } from '../../../core/services/game';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
+import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, BrandLogo],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -13,6 +16,12 @@ import { extractErrorMessage } from '../../../core/utils/http-error';
 export class Register {
   private auth = inject(Auth);
   private router = inject(Router);
+  private route = inject(ActivatedRoute, { optional: true });
+
+  readonly slides = ARENA_SLIDES;
+  readonly selectedGame = signal<GameType>('TIEN_LEN');
+  readonly selectedSeats = signal<number | null>(null);
+  readonly activeSlide = computed(() => getSlideByGame(this.selectedGame()));
 
   username = '';
   displayName = '';
@@ -24,7 +33,31 @@ export class Register {
   readonly successMessage = signal('');
   readonly isLoading = signal(false);
 
-  register() {
+  constructor() {
+    const qp = this.route?.snapshot?.queryParamMap;
+    const gameParam = qp?.get('game') as GameType | null;
+    const seatsParam = qp?.get('seats');
+    if (gameParam && ARENA_SLIDES.some((s) => s.gameType === gameParam)) {
+      this.selectedGame.set(gameParam);
+    }
+    if (seatsParam) {
+      const parsed = Number(seatsParam);
+      if (!Number.isNaN(parsed) && parsed >= 2 && parsed <= 6) {
+        this.selectedSeats.set(parsed);
+      }
+    }
+  }
+
+  queryCarryOver(): Record<string, string | number> {
+    const params: Record<string, string | number> = { game: this.selectedGame() };
+    const seats = this.selectedSeats();
+    if (seats !== null) {
+      params['seats'] = seats;
+    }
+    return params;
+  }
+
+  register(): void {
     this.errorMessage.set('');
     this.successMessage.set('');
 
@@ -63,7 +96,7 @@ export class Register {
         next: (response) => {
           this.isLoading.set(false);
           this.successMessage.set(response.message);
-          void this.router.navigate(['/login']);
+          void this.router.navigate(['/login'], { queryParams: this.queryCarryOver() });
         },
         error: (error) => {
           this.isLoading.set(false);

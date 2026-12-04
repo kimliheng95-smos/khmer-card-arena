@@ -20,7 +20,7 @@ Base URL: `http://localhost:8080`. Everything except `/api/auth/**`, `/api/healt
 ## Rooms
 | Method | Path | Body | Description |
 |--------|------|------|-------------|
-| POST | `/api/rooms/create` | `{ roomType: "PRIVATE" \| "PUBLIC", maxPlayers?: 2..6 }` | creates a room (default 6 seats), caller becomes host |
+| POST | `/api/rooms/create` | `{ roomType: "PRIVATE" \| "PUBLIC", maxPlayers?: 2..6, gameType?: "BACCARAT" \| "POK_DENG" \| "TIEN_LEN" \| "DICE" }` | creates a room, caller becomes host |
 | POST | `/api/rooms/join/private` | `{ roomCode }` | join by 6-character code |
 | POST | `/api/rooms/join/public/{roomId}` | – | join a public room |
 | GET | `/api/rooms/public` | – | public rooms (WAITING or PLAYING) that still have a free seat |
@@ -41,7 +41,11 @@ Room `status`: `WAITING` → `PLAYING` (game running) → back to `WAITING`; `FI
 | POST | `/api/games/{roomId}/clear-bets` | – | removes my bets for this round |
 | POST | `/api/games/{roomId}/ready` | – | marks caller ready; if all humans are ready, deals immediately |
 | POST | `/api/games/{roomId}/deal` | – | host only; deals immediately without waiting for the timer |
-| GET | `/api/games/{roomId}/state` | – | current table state (members only) |
+| POST | `/api/games/{roomId}/tienlen/play` | `{ cards: [{ rank, suit }] }` | Tien Len: play a combo on your turn |
+| POST | `/api/games/{roomId}/tienlen/pass` | – | Tien Len: pass on the current trick |
+| POST | `/api/games/{roomId}/pokdeng/hit` | – | Pok Deng: draw a 3rd card |
+| POST | `/api/games/{roomId}/pokdeng/stand` | – | Pok Deng: stand with current cards |
+| GET | `/api/games/{roomId}/state` | – | current table state tailored to caller |
 
 ### `GameState`
 ```json
@@ -66,7 +70,8 @@ Room `status`: `WAITING` → `PLAYING` (game running) → back to `WAITING`; `FI
 ## WebSocket (STOMP)
 - Endpoint: `ws://localhost:8080/ws`. The STOMP `CONNECT` frame must carry `Authorization: Bearer <JWT>`.
 - Subscriptions are allowed only for players currently in the room:
-  - `/topic/room/{roomId}/game` → `GameState` after every change (bets, new round, result, end)
+  - `/topic/room/{roomId}/game` → public table state (hidden hands masked)
+  - `/topic/room/{roomId}/player/{userId}` → personalized state with caller's private hand (Tien Len / Pok Deng; subscribed only by `userId`)
   - `/topic/room/{roomId}/events` → `{ type: "PLAYERS_CHANGED" | "GAME_STARTED" | "GAME_STOPPED", status }`
   - `/topic/room/{roomId}/chat` → `{ userId, username, displayName, text, sentAt }`
 - Clients send actions through the REST endpoints above.

@@ -19,10 +19,14 @@ describe('RoomService', () => {
   afterEach(() => http.verify());
 
   it('creates and joins rooms via backend API', () => {
-    service.createRoom('PRIVATE', 4).subscribe();
+    service.createRoom('PRIVATE', 4, 'TIEN_LEN').subscribe();
     const createReq = http.expectOne('http://localhost:8080/api/rooms/create');
     expect(createReq.request.method).toBe('POST');
-    expect(createReq.request.body).toEqual({ roomType: 'PRIVATE', maxPlayers: 4 });
+    expect(createReq.request.body).toEqual({
+      roomType: 'PRIVATE',
+      maxPlayers: 4,
+      gameType: 'TIEN_LEN',
+    });
     createReq.flush({});
 
     service.joinPrivateRoom('ABC123').subscribe();

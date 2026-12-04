@@ -1,15 +1,18 @@
-import { Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { Auth } from '../../../core/services/auth';
+import { GameType } from '../../../core/services/game';
 import { Room, RoomService } from '../../../core/services/room';
 import { User, UserResponse } from '../../../core/services/user';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
+import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [DecimalPipe, FormsModule],
+  imports: [DecimalPipe, FormsModule, RouterLink, BrandLogo],
   selector: 'app-lobby',
   styleUrl: './lobby.css',
   templateUrl: './lobby.html',
@@ -19,9 +22,11 @@ export class Lobby {
   private roomService = inject(RoomService);
   private auth = inject(Auth);
   private router = inject(Router);
+  private route = inject(ActivatedRoute, { optional: true });
   private destroyRef = inject(DestroyRef);
 
   readonly user = signal<UserResponse | null>(null);
+  readonly slides = ARENA_SLIDES;
 
   readonly isLoading = signal(true);
   readonly errorMessage = signal('');
@@ -37,13 +42,36 @@ export class Lobby {
 
   readonly publicRooms = signal<Room[]>([]);
   readonly myRooms = signal<Room[]>([]);
+  readonly selectedGameType = signal<GameType>('POK_DENG');
   readonly selectedMaxPlayers = signal(6);
   readonly seatOptions = [2, 3, 4, 5, 6];
+  readonly activeSlide = computed(() => getSlideByGame(this.selectedGameType()));
+
+  readonly gameOptions: { type: GameType; label: string; icon: string; desc: string }[] = [
+    { type: 'POK_DENG', label: 'Pok Deng PvP', icon: '♠', desc: '2–6P direct PvP cards' },
+    { type: 'TIEN_LEN', label: 'Tien Len', icon: '♣', desc: '2–4P 13-card battle' },
+    { type: 'DICE', label: 'Khmer Dice', icon: '⚄', desc: '2–6P 3-dice Sic Bo' },
+    { type: 'BACCARAT', label: 'Baccarat', icon: '♦', desc: '2–6P Punto Banco' },
+  ];
 
   editDisplayName = '';
   editEmail = '';
 
   constructor() {
+    const qp = this.route?.snapshot?.queryParamMap;
+    const gameParam = qp?.get('game') as GameType | null;
+    const seatsParam = qp?.get('seats');
+    if (gameParam && ARENA_SLIDES.some((s) => s.gameType === gameParam)) {
+      this.selectGameType(gameParam);
+    }
+    if (seatsParam) {
+      const parsed = Number(seatsParam);
+      if (!Number.isNaN(parsed) && parsed >= 2 && parsed <= 6) {
+        const clamped = this.selectedGameType() === 'TIEN_LEN' ? Math.min(4, parsed) : parsed;
+        this.selectedMaxPlayers.set(clamped);
+      }
+    }
+
     afterNextRender(() => {
       this.loadProfile();
       this.loadPublicRooms();
@@ -126,8 +154,32 @@ export class Lobby {
     void this.router.navigate(['/login']);
   }
 
+  selectGameType(type: GameType): void {
+    this.selectedGameType.set(type);
+    if (type === 'TIEN_LEN' && this.selectedMaxPlayers() > 4) {
+      this.selectedMaxPlayers.set(4);
+    }
+  }
+
   selectMaxPlayers(count: number): void {
     this.selectedMaxPlayers.set(count);
+  }
+
+  availableSeatOptions(): number[] {
+    return this.selectedGameType() === 'TIEN_LEN' ? [2, 3, 4] : this.seatOptions;
+  }
+
+  gameLabel(gameType: string | undefined): string {
+    switch (gameType) {
+      case 'POK_DENG':
+        return 'Pok Deng PvP';
+      case 'TIEN_LEN':
+        return 'Tien Len';
+      case 'DICE':
+        return 'Khmer Dice';
+      default:
+        return 'Baccarat';
+    }
   }
 
   createRoom(roomType: 'PRIVATE' | 'PUBLIC'): void {
@@ -135,16 +187,18 @@ export class Lobby {
     this.successMessage.set('');
     this.isCreatingRoom.set(true);
 
-    this.roomService.createRoom(roomType, this.selectedMaxPlayers()).subscribe({
-      next: (response) => {
-        this.isCreatingRoom.set(false);
-        void this.router.navigate(['/room', response.roomId]);
-      },
-      error: (error) => {
-        this.isCreatingRoom.set(false);
-        this.errorMessage.set(extractErrorMessage(error, 'Unable to create room.'));
-      },
-    });
+    this.roomService
+      .createRoom(roomType, this.selectedMaxPlayers(), this.selectedGameType())
+      .subscribe({
+        next: (response) => {
+          this.isCreatingRoom.set(false);
+          void this.router.navigate(['/room', response.roomId]);
+        },
+        error: (error) => {
+          this.isCreatingRoom.set(false);
+          this.errorMessage.set(extractErrorMessage(error, 'Unable to create room.'));
+        },
+      });
   }
 
   loadPublicRooms(): void {

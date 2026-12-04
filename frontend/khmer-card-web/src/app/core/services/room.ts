@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { apiBaseUrl } from '../utils/api-url';
-import { ChatMessage } from './game';
+import { ChatMessage, GameType } from './game';
 
 export interface Room {
   roomId: number;
   roomCode: string;
   roomType: string;
+  gameType: GameType;
   status: string;
   maxPlayers: number;
   currentPlayers: number;
@@ -30,9 +31,13 @@ export class RoomService {
 
   constructor(private http: HttpClient) {}
 
-  // Create Private or Public Room (2..6 players)
-  createRoom(roomType: string, maxPlayers = 6): Observable<Room> {
-    return this.http.post<Room>(`${this.apiUrl}/create`, { roomType, maxPlayers });
+  // Create Private or Public Room (2..6 players, or 2..4 for Tien Len)
+  createRoom(
+    roomType: string,
+    maxPlayers = 6,
+    gameType: GameType = 'BACCARAT',
+  ): Observable<Room> {
+    return this.http.post<Room>(`${this.apiUrl}/create`, { roomType, maxPlayers, gameType });
   }
 
   // Join Private Room

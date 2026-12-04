@@ -205,7 +205,7 @@ export class GameTable {
       this.loadPlayers();
       this.loadState();
 
-      const disconnect = this.gameService.connect(this.roomId, {
+      const disconnect = this.gameService.connect<GameState>(this.roomId, {
         onGame: (state) => this.applyState(state),
         onEvent: (event) => {
           if (event.type === 'PLAYERS_CHANGED') {
@@ -246,7 +246,7 @@ export class GameTable {
 
   private loadState(): void {
     this.gameService.getState(this.roomId).subscribe({
-      next: (state) => this.applyState(state),
+      next: (state) => this.applyState(state as GameState),
       error: (error) =>
         this.errorMessage.set(extractErrorMessage(error, 'Unable to load the game table.')),
     });
@@ -319,7 +319,7 @@ export class GameTable {
     this.errorMessage.set('');
     this.playTone(340, 0.04);
     this.gameService.placeBet(this.roomId, type, this.selectedChip()).subscribe({
-      next: (state) => this.applyState(state),
+      next: (state) => this.applyState(state as GameState),
       error: (error) => this.showError(error, 'Unable to place bet.'),
     });
   }
@@ -336,7 +336,7 @@ export class GameTable {
     for (const [type, amount] of entries) {
       if (amount) {
         this.gameService.placeBet(this.roomId, type, amount).subscribe({
-          next: (state) => this.applyState(state),
+          next: (state) => this.applyState(state as GameState),
           error: (error) => this.showError(error, 'Unable to repeat bet.'),
         });
       }
@@ -349,7 +349,7 @@ export class GameTable {
     }
     this.errorMessage.set('');
     this.gameService.clearBets(this.roomId).subscribe({
-      next: (state) => this.applyState(state),
+      next: (state) => this.applyState(state as GameState),
       error: (error) => this.showError(error, 'Unable to clear bets.'),
     });
   }
@@ -361,7 +361,7 @@ export class GameTable {
     this.errorMessage.set('');
     this.playTone(580, 0.05);
     this.gameService.markReady(this.roomId).subscribe({
-      next: (state) => this.applyState(state),
+      next: (state) => this.applyState(state as GameState),
       error: (error) => this.showError(error, 'Unable to mark ready.'),
     });
   }
@@ -372,7 +372,7 @@ export class GameTable {
     }
     this.errorMessage.set('');
     this.gameService.dealNow(this.roomId).subscribe({
-      next: (state) => this.applyState(state),
+      next: (state) => this.applyState(state as GameState),
       error: (error) => this.showError(error, 'Unable to deal now.'),
     });
   }

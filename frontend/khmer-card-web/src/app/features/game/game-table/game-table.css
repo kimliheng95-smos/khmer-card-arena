@@ -1,8 +1,3 @@
-.felt {
-  background:
-    radial-gradient(ellipse at center, #11805a 0%, #0b5a42 55%, #073b2c 100%);
-}
-
 .total-badge {
   display: inline-flex;
   min-width: 2rem;
@@ -10,18 +5,17 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.45);
-  font-weight: 800;
-  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
-/* ------------------------------------------------------------ cards */
 .card {
   position: relative;
   width: 84px;
   height: 118px;
-  border-radius: 10px;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.48);
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -30,7 +24,7 @@
 }
 
 .card.face {
-  background: linear-gradient(160deg, #ffffff 0%, #f3f4f6 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
   color: #111827;
   border: 1px solid rgba(0, 0, 0, 0.12);
 }
@@ -42,7 +36,7 @@
 .card.face.natural {
   box-shadow:
     0 0 0 2px #facc15,
-    0 8px 18px rgba(250, 204, 21, 0.35);
+    0 10px 22px rgba(250, 204, 21, 0.35);
 }
 
 .card .corner {
@@ -72,23 +66,38 @@
 }
 
 .card.back {
-  background:
-    repeating-linear-gradient(45deg, #4338ca 0 8px, #3730a3 8px 16px);
-  border: 4px solid #fafafa;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.22) 0 7px, rgba(255, 255, 255, 0.08) 7px 14px);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(4px);
 }
 
 .card.placeholder {
-  border: 2px dashed rgba(255, 255, 255, 0.25);
+  border: 2px dashed rgba(255, 255, 255, 0.22);
   box-shadow: none;
 }
 
 .deal-in {
-  animation: deal-in 0.45s ease-out;
+  animation: deal-in 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.deal-back {
+  animation: deal-back 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes deal-back {
+  from {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.78) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @keyframes deal-in {
   from {
-    transform: translateY(-30px) rotateY(90deg);
+    transform: translateY(-28px) rotateY(90deg);
     opacity: 0;
   }
   to {
@@ -98,12 +107,12 @@
 }
 
 .banner-pop {
-  animation: banner-pop 0.4s ease-out;
+  animation: banner-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes banner-pop {
   from {
-    transform: scale(0.85);
+    transform: scale(0.88);
     opacity: 0;
   }
   to {
@@ -112,7 +121,6 @@
   }
 }
 
-/* ------------------------------------------------------------ betting */
 .bet-spot {
   display: flex;
   flex-direction: column;
@@ -120,45 +128,43 @@
   gap: 2px;
   padding: 1rem 0.5rem;
   border-radius: 1rem;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  background: rgba(0, 0, 0, 0.25);
+  border: 1.5px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
   color: white;
-  transition:
-    transform 0.1s,
-    background 0.2s,
-    border-color 0.2s;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .bet-spot:not(:disabled):hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .bet-spot:disabled {
   cursor: not-allowed;
-  opacity: 0.8;
+  opacity: 0.78;
 }
 
 .bet-spot.player {
-  border-color: rgba(125, 211, 252, 0.6);
+  border-color: rgba(125, 211, 252, 0.55);
 }
 .bet-spot.banker {
-  border-color: rgba(253, 164, 175, 0.6);
+  border-color: rgba(253, 164, 175, 0.55);
 }
 .bet-spot.tie {
-  border-color: rgba(110, 231, 183, 0.6);
+  border-color: rgba(110, 231, 183, 0.55);
 }
 .bet-spot.has-bet {
   background: rgba(255, 255, 255, 0.14);
 }
 .bet-spot.winner {
-  box-shadow: 0 0 0 3px #facc15;
+  box-shadow: 0 0 0 2.5px #ffffff;
   animation: pulse 1s ease-in-out infinite;
 }
 
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.5);
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.45);
   }
 }
 
@@ -166,12 +172,12 @@
   width: 56px;
   height: 56px;
   border-radius: 9999px;
-  border: 4px dashed rgba(255, 255, 255, 0.85);
-  font-weight: 800;
+  border: 3px dashed rgba(255, 255, 255, 0.85);
+  font-weight: 700;
   color: white;
   background: #475569;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
-  transition: transform 0.1s;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .chip[data-value='10'] {
   background: #2563eb;
@@ -193,12 +199,9 @@
 }
 .chip.selected {
   transform: translateY(-6px) scale(1.1);
-  box-shadow:
-    0 0 0 3px #facc15,
-    0 8px 14px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 3px #ffffff, 0 10px 18px rgba(0, 0, 0, 0.5);
 }
 
-/* ------------------------------------------------------------ bead plate */
 .bead-plate {
   display: grid;
   grid-auto-flow: column;
@@ -230,5 +233,5 @@
   background: #16a34a;
 }
 .bead.empty {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.08);
 }

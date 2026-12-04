@@ -26,7 +26,7 @@ public class RoomController {
     }
 
     // Request DTOs
-    public record CreateRoomRequest(String roomType, Integer maxPlayers) {
+    public record CreateRoomRequest(String roomType, Integer maxPlayers, String gameType) {
     }
 
     public record JoinPrivateRoomRequest(String roomCode) {
@@ -37,6 +37,7 @@ public class RoomController {
             Long roomId,
             String roomCode,
             String roomType,
+            String gameType,
             String status,
             int maxPlayers,
             long currentPlayers,
@@ -60,12 +61,17 @@ public class RoomController {
         String roomType = request == null || request.roomType() == null
                 ? ""
                 : request.roomType().trim().toUpperCase();
-        int maxPlayers = request == null || request.maxPlayers() == null ? 6 : request.maxPlayers();
+        String gameType = request == null || request.gameType() == null
+                ? "BACCARAT"
+                : request.gameType().trim().toUpperCase();
+        int defaultMax = "TIEN_LEN".equals(gameType) ? 4 : 6;
+        int maxPlayers = request == null || request.maxPlayers() == null ? defaultMax : request.maxPlayers();
 
         Room room = roomService.createRoom(
                 authentication.getName(),
                 roomType,
-                maxPlayers);
+                maxPlayers,
+                gameType);
 
         return convertToRoomResponse(room);
     }
@@ -175,6 +181,7 @@ public class RoomController {
                 room.getId(),
                 room.getRoomCode(),
                 room.getRoomType(),
+                room.getGameType() == null ? "BACCARAT" : room.getGameType(),
                 room.getStatus(),
                 room.getMaxPlayers(),
                 playerCount,

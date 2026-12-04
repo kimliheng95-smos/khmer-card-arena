@@ -21,7 +21,7 @@ import com.khmercardarena.khmercardarena.game.GameDtos.SeatView;
  * In-memory state of a baccarat table (one per room). Pure game logic, no I/O.
  * All public methods are synchronized so the timer thread and request threads are safe.
  */
-public class GameTable {
+public class GameTable implements RoomGame {
 
     public static final long MIN_BET = 10;
     public static final long MAX_BET = 5000;
@@ -298,8 +298,19 @@ public class GameTable {
 
     // ---------------------------------------------------------------- queries
 
+    @Override
     public Long roomId() {
         return roomId;
+    }
+
+    @Override
+    public GameType gameType() {
+        return GameType.BACCARAT;
+    }
+
+    @Override
+    public synchronized Object snapshotFor(Long viewerUserId, long now) {
+        return snapshot(now);
     }
 
     public synchronized Phase phase() {
@@ -335,7 +346,7 @@ public class GameTable {
                     lastRound.natural());
         }
 
-        return new GameState(roomId, phase.name(), roundNumber, phaseEndsAt, resultMillis, now,
+        return new GameState(roomId, GameType.BACCARAT.name(), phase.name(), roundNumber, phaseEndsAt, resultMillis, now,
                 MIN_BET, MAX_BET, shoe.remaining(), seatViews, roundView,
                 List.copyOf(history), message);
     }

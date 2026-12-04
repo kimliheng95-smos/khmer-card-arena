@@ -23,6 +23,9 @@ public class Room {
     @Column(nullable = false)
     private String roomType; // PRIVATE or PUBLIC
 
+    @Column(nullable = false, columnDefinition = "varchar(20) default 'BACCARAT'")
+    private String gameType = "BACCARAT";
+
     @Column(nullable = false)
     private int maxPlayers = 6;
 
@@ -65,6 +68,14 @@ public class Room {
 
     public void setRoomType(String roomType) {
         this.roomType = roomType;
+    }
+
+    public String getGameType() {
+        return gameType;
+    }
+
+    public void setGameType(String gameType) {
+        this.gameType = gameType;
     }
 
     public int getMaxPlayers() {

@@ -1,0 +1,75 @@
+.pd-card {
+  width: 64px;
+  height: 92px;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-card.face {
+  background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+  color: #111827;
+}
+
+.pd-card.face.red {
+  color: #dc2626;
+}
+
+.pd-card .rank {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.pd-card .suit {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.pd-card.back {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.22) 0 7px, rgba(255, 255, 255, 0.08) 7px 14px);
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.deal-pop,
+.deal-back {
+  animation: lgCardDeal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.deal-flip {
+  animation: lgCardFlip 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lgCardDeal {
+  from {
+    opacity: 0;
+    transform: translateY(-44px) scale(0.74) rotate(-9deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lgCardFlip {
+  from {
+    opacity: 0;
+    transform: rotateY(88deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal-pop,
+  .deal-back,
+  .deal-flip {
+    animation: none !important;
+  }
+}

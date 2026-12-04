@@ -1,67 +1,105 @@
-<div class="min-h-screen flex items-center justify-center bg-[#101014] px-4 py-10">
-  <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#1b1b22] p-8 shadow-2xl">
-    <!-- Logo -->
-    <div class="mb-8 text-center">
-      <div
-        class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-700 text-3xl"
+<div class="relative min-h-screen w-full flex flex-col px-5 sm:px-8 py-5 text-white">
+  <!-- Navbar -->
+  <header class="lg-enter flex items-center justify-between">
+    <app-brand-logo linkTo="/" ariaLabel="Khmer Card Arena home" />
+
+    <div class="flex items-center gap-3">
+      <a
+        routerLink="/"
+        class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-white hover:bg-white/5 transition-colors"
       >
-        🃏
-      </div>
-
-      <h1 class="text-3xl font-bold text-white">Khmer Card Arena</h1>
-      <p class="mt-2 text-sm text-gray-400">Play Baccarat with friends.</p>
-    </div>
-
-    <!-- Login Form -->
-    <form class="space-y-5" (ngSubmit)="onLogin()">
-      <div>
-        <label class="mb-2 block text-sm font-medium text-gray-300"> Username or Email </label>
-
-        <input
-          type="text"
-          name="identifier"
-          [(ngModel)]="identifier"
-          required
-          placeholder="Enter your username or email"
-          class="w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 text-white outline-none transition focus:border-purple-500"
-        />
-      </div>
-
-      <div>
-        <label class="mb-2 block text-sm font-medium text-gray-300"> Password </label>
-
-        <input
-          type="password"
-          name="password"
-          [(ngModel)]="password"
-          required
-          placeholder="Enter your password"
-          class="w-full rounded-xl border border-white/10 bg-[#101014] px-4 py-3 text-white outline-none transition focus:border-purple-500"
-        />
-      </div>
-
-      <!-- Error Message -->
-      @if (errorMessage()) {
-        <p class="rounded-lg bg-red-500/10 p-3 text-sm text-red-400">
-          {{ errorMessage() }}
-        </p>
-      }
-
-      <button
-        type="submit"
-        [disabled]="isLoading()"
-        class="w-full rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 py-3 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        {{ isLoading() ? 'Logging in...' : 'Login' }}
-      </button>
-    </form>
-
-    <!-- Register Link -->
-    <p class="mt-6 text-center text-sm text-gray-400">
-      Don't have an account?
-      <a routerLink="/register" class="font-semibold text-purple-400 hover:text-purple-300">
-        Register
+        ← Home
       </a>
-    </p>
-  </div>
+      <a
+        routerLink="/register"
+        [queryParams]="queryCarryOver()"
+        class="rounded-full bg-white px-4 py-2 text-sm font-medium text-black hover:bg-white/90 transition-colors"
+      >
+        Begin Now
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 mx-auto w-full max-w-5xl grid items-center gap-10 py-10 lg:grid-cols-[1fr_430px]">
+    <section class="lg-enter lg-d1 space-y-4">
+      <span class="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-white/85">
+        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+        {{ activeSlide().titleLine1.replace(' /', '') }} · Real-Time Multiplayer
+      </span>
+
+      <h1 class="text-4xl sm:text-5xl font-medium leading-tight tracking-tight">
+        Return to the Table, Anytime.
+      </h1>
+
+      <p class="max-w-md text-sm leading-relaxed text-white/60">
+        Sign in to create private 6-character code rooms or join live public tables across Pok Deng,
+        Tien Len, Khmer Dice, and Baccarat.
+      </p>
+    </section>
+
+    <section class="lg-enter lg-d2 liquid-glass-surface glass-card-hover rounded-3xl p-6 sm:p-8">
+      <div class="mb-6">
+        <p class="text-xs font-medium uppercase tracking-wider text-white/55">Account Access</p>
+        <h2 class="mt-1 text-2xl font-medium">Log in</h2>
+      </div>
+
+      <form class="space-y-4" (ngSubmit)="onLogin()">
+        <div>
+          <label for="login-identifier" class="mb-1.5 block text-xs font-medium text-white/75">
+            Username or Email
+          </label>
+          <input
+            id="login-identifier"
+            type="text"
+            name="identifier"
+            [(ngModel)]="identifier"
+            required
+            placeholder="Enter username or email"
+            class="glass-input"
+          />
+        </div>
+
+        <div>
+          <label for="login-password" class="mb-1.5 block text-xs font-medium text-white/75">
+            Password
+          </label>
+          <input
+            id="login-password"
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            required
+            placeholder="Enter your password"
+            class="glass-input"
+          />
+        </div>
+
+        @if (errorMessage()) {
+          <p class="rounded-xl border border-red-400/35 bg-red-500/15 px-4 py-2.5 text-sm text-red-200" role="alert">
+            {{ errorMessage() }}
+          </p>
+        }
+
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="glass-cta-white mt-2 w-full py-3 text-sm sm:text-base cursor-pointer"
+        >
+          {{ isLoading() ? 'Signing in...' : 'Log in & Enter Lobby' }}
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-white/60">
+        New player?
+        <a
+          routerLink="/register"
+          [queryParams]="queryCarryOver()"
+          class="ml-1 font-medium text-white underline underline-offset-4 hover:text-white/80"
+        >
+          Create Free Account
+        </a>
+      </p>
+    </section>
+  </main>
 </div>

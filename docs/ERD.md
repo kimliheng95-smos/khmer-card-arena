@@ -25,7 +25,8 @@ erDiagram
         varchar room_code UK "6 chars"
         bigint host_id FK
         varchar room_type "PRIVATE | PUBLIC"
-        int max_players "6"
+        varchar game_type "BACCARAT | POK_DENG | TIEN_LEN | DICE"
+        int max_players "2..6"
         varchar status "WAITING | PLAYING | FINISHED"
         timestamp created_at
     }
