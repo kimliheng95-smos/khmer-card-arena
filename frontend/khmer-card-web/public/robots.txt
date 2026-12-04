@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /khmer-card-arena/
+Disallow: /khmer-card-arena/lobby
+Disallow: /khmer-card-arena/room/
+Disallow: /khmer-card-arena/game/
+
+Sitemap: https://kimliheng95-smos.github.io/khmer-card-arena/sitemap.xml

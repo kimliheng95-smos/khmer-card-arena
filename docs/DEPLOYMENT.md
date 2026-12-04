@@ -36,3 +36,17 @@ Architecture:
 4. Open `https://kimliheng95-smos.github.io/khmer-card-arena/`.
 
 > Note: Render Free tier sleeps after ~15 minutes of inactivity, so the first Login/Register request after idle wakes the server in ~30–50 seconds.
+
+---
+
+## Step 4 — Publish & Verify on Google Search Console
+1. Make sure `https://kimliheng95-smos.github.io/khmer-card-arena/` is live (Step 3 completed).
+2. Open **https://search.google.com/search-console** and sign in with your Google account.
+3. Click **Add property** → choose **URL prefix** (not Domain, because GitHub Pages hosts at `github.io/khmer-card-arena/`):
+   - Enter exact URL: `https://kimliheng95-smos.github.io/khmer-card-arena/`
+4. Choose **HTML tag** verification method and copy the verification code (`content="..."`).
+5. Add that code to GitHub → **Settings** → **Secrets and variables** → **Actions** → **Variables** tab → **New repository variable**:
+   - Name: `GOOGLE_SITE_VERIFICATION`
+   - Value: your copied token (or full `<meta name="google-site-verification" ...>` tag)
+6. Re-run **Actions** → **Deploy Frontend to GitHub Pages** → **Run workflow**, wait ~1–2 minutes, then click **Verify** in Google Search Console.
+7. Once verified, open **Sitemaps** in Google Search Console → submit `sitemap.xml` → and use **URL Inspection** → **Request Indexing** for `https://kimliheng95-smos.github.io/khmer-card-arena/`.

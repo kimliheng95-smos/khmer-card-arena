@@ -32,26 +32,46 @@ jobs:
         working-directory: frontend/khmer-card-web
         run: npm ci
 
-      - name: Inject cloud backend URL
+      - name: Inject cloud backend URL and Google Search Console tag
         working-directory: frontend/khmer-card-web
         env:
           BACKEND_URL: ${{ vars.BACKEND_URL }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
         run: |
           node <<'EOF'
           const fs = require('fs');
-          const raw = (process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
-          const content = 'export const DEPLOYED_BACKEND_URL = ' + JSON.stringify(raw) + ';\n';
-          fs.writeFileSync('src/app/core/config/api-config.ts', content);
+          const rawBackend = (process.env.BACKEND_URL || '').trim().replace(/\/+$/, '');
+          const apiConfig = 'export const DEPLOYED_BACKEND_URL = ' + JSON.stringify(rawBackend) + ';\n';
+          fs.writeFileSync('src/app/core/config/api-config.ts', apiConfig);
+
+          const rawVerify = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+          if (rawVerify) {
+            const match = rawVerify.match(/content\s*=\s*["']([^"']+)["']/i);
+            const token = (match ? match[1] : rawVerify).replace(/"/g, '&quot;');
+            const htmlPath = 'src/index.html';
+            let html = fs.readFileSync(htmlPath, 'utf8');
+            if (!html.includes('name="google-site-verification"')) {
+              html = html.replace(
+                '</head>',
+                `    <meta name="google-site-verification" content="${token}" />\n  </head>`
+              );
+              fs.writeFileSync(htmlPath, html);
+            }
+          }
           EOF
 
       - name: Build Angular static bundle for GitHub Pages
         working-directory: frontend/khmer-card-web
         run: |
           npx ng build --base-href "/${{ github.event.repository.name }}/"
-          if [ -f dist/khmer-card-web/browser/index.csr.html ] && [ ! -f dist/khmer-card-web/browser/index.html ]; then
-            cp dist/khmer-card-web/browser/index.csr.html dist/khmer-card-web/browser/index.html
+          if [ -f dist/khmer-card-web/browser/index.csr.html ]; then
+            cp dist/khmer-card-web/browser/index.csr.html dist/khmer-card-web/browser/404.html
+            if [ ! -f dist/khmer-card-web/browser/index.html ]; then
+              cp dist/khmer-card-web/browser/index.csr.html dist/khmer-card-web/browser/index.html
+            fi
+          else
+            cp dist/khmer-card-web/browser/index.html dist/khmer-card-web/browser/404.html
           fi
-          cp dist/khmer-card-web/browser/index.html dist/khmer-card-web/browser/404.html
           touch dist/khmer-card-web/browser/.nojekyll
 
       - name: Upload GitHub Pages artifact
