@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Khmer Card Arena Logo">
+  <defs>
+    <linearGradient id="tileBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="55%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#05070c" />
+    </linearGradient>
+    <radialGradient id="topGlow" cx="22%" cy="18%" r="68%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="warmGlow" cx="82%" cy="84%" r="62%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.28" />
+    </linearGradient>
+    <linearGradient id="backCardFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="frontCardFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="55%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Liquid Glass Squircle -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#tileBg)" />
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#topGlow)" />
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#warmGlow)" />
+  <rect x="11" y="11" width="490" height="490" rx="109" fill="none" stroke="url(#glassRim)" stroke-width="6" />
+
+  <!-- Back Playing Card (tilted left) -->
+  <g transform="translate(216 254) rotate(-14)">
+    <rect x="-102" y="-142" width="204" height="284" rx="28" fill="url(#backCardFill)" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="6" />
+    <path d="M0 -34 L26 0 L0 34 L-26 0 Z" fill="url(#goldAccent)" opacity="0.72" />
+  </g>
+
+  <!-- Soft Drop Shadow Behind Front Card -->
+  <g transform="translate(284 266) rotate(7)">
+    <rect x="-102" y="-142" width="204" height="284" rx="28" fill="#000000" opacity="0.42" />
+  </g>
+
+  <!-- Front Playing Card (crisp ivory white, slight tilt right) -->
+  <g transform="translate(286 256) rotate(7)">
+    <rect x="-102" y="-142" width="204" height="284" rx="28" fill="url(#frontCardFill)" />
+    <rect x="-98" y="-138" width="196" height="276" rx="24" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.8" />
+
+    <!-- Subtle Corner Diamond Pips -->
+    <path d="M-70 -106 L-58 -92 L-70 -78 L-82 -92 Z" fill="#d97706" />
+    <path d="M70 78 L82 92 L70 106 L58 92 Z" fill="#d97706" />
+
+    <!-- Bold Center Spade Silhouette -->
+    <path
+      d="M0 -68 C-28 -36 -66 -6 -66 26 C-66 52 -44 68 -20 62 C-12 60 -6 54 -3 47 C-5 66 -13 78 -26 86 L26 86 C13 78 5 66 3 47 C6 54 12 60 20 62 C44 68 66 52 66 26 C66 -6 28 -36 0 -68 Z"
+      fill="#0f172a"
+    />
+
+    <!-- Glowing Khmer Golden 4-Point Star inside Spade -->
+    <path
+      d="M0 -14 Q4 8 26 12 Q4 16 0 38 Q-4 16 -26 12 Q-4 8 0 -14 Z"
+      fill="url(#goldAccent)"
+    />
+  </g>
+</svg>
