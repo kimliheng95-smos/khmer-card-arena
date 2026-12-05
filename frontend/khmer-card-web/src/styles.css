@@ -36,6 +36,10 @@
     font-family: 'Geist', 'Kantumruy Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
+  html {
+    scrollbar-gutter: stable;
+  }
+
   html,
   body {
     margin: 0;

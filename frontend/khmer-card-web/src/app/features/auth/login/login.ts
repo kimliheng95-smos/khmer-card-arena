@@ -3,13 +3,13 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
 import { GameType } from '../../../core/services/game';
+import { SiteNavigationService } from '../../../core/services/site-navigation';
 import { isMissingCloudBackendConfig } from '../../../core/utils/api-url';
 import { extractErrorMessage } from '../../../core/utils/http-error';
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [RouterLink, FormsModule, BrandLogo],
+  imports: [RouterLink, FormsModule],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -18,6 +18,7 @@ export class Login {
   private auth = inject(Auth);
   private router = inject(Router);
   private route = inject(ActivatedRoute, { optional: true });
+  private siteNav = inject(SiteNavigationService);
 
   readonly slides = ARENA_SLIDES;
   readonly selectedGame = signal<GameType>('POK_DENG');
@@ -85,6 +86,7 @@ export class Login {
       .subscribe({
         next: (response) => {
           localStorage.setItem('token', response.token);
+          this.siteNav.refreshAuthState();
           this.isLoading.set(false);
           void this.navigateAfterAuth();
         },

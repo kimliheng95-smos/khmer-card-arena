@@ -1,17 +1,21 @@
-import { Component, ElementRef, ViewChild, afterNextRender, signal } from '@angular/core';
+import { Component, ElementRef, ViewChild, afterNextRender, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { SiteNavigationService } from './core/services/site-navigation';
+import { SiteNavbar } from './shared/components/site-navbar/site-navbar';
 
 export const BG_VIDEO =
   'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_230229_7c9bc431-46cf-489a-948d-e8144d8eb5d4.mp4';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, SiteNavbar],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
   protected readonly title = signal('khmer-card-web');
+  readonly nav = inject(SiteNavigationService);
   readonly bgVideo = BG_VIDEO;
   readonly marqueeCopies = [0, 1];
   readonly disclaimerText =

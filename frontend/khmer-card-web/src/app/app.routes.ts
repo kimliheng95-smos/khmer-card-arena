@@ -19,6 +19,11 @@ export const routes: Routes = [
       import('./features/auth/register/register').then((m) => m.Register),
   },
   {
+    path: 'contact',
+    loadComponent: () =>
+      import('./features/contact/contact').then((m) => m.Contact),
+  },
+  {
     path: 'lobby',
     loadComponent: () =>
       import('./features/lobby/lobby/lobby').then((m) => m.Lobby),

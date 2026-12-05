@@ -15,11 +15,12 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render looping background video, router outlet, and disclaimer footer marquee', async () => {
+  it('should render looping background video, persistent navbar, router outlet, and disclaimer footer marquee', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('video')).not.toBeNull();
+    expect(compiled.querySelector('app-site-navbar')).not.toBeNull();
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
     const footer = compiled.querySelector('footer[aria-label="Educational purpose notice"]');
     expect(footer).not.toBeNull();

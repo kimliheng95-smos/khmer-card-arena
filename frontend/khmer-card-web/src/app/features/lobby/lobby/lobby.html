@@ -1,38 +1,33 @@
-<div class="min-h-screen w-full text-white pb-16">
-  <!-- Liquid Glass Navbar -->
-  <header
-    class="lg-enter mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 sm:px-8 py-5"
-  >
-    <app-brand-logo linkTo="/" ariaLabel="Khmer Card Arena showcase" />
-
-    <!-- Center Nav Pill -->
-    <nav
-      class="hidden lg:flex liquid-glass items-center gap-1 rounded-xl px-2 py-2"
-      aria-label="Game Selector"
+<div class="min-h-screen w-full text-white pt-24 pb-16">
+  <!-- Workspace Container -->
+  <main class="mx-auto max-w-6xl px-5 sm:px-8">
+    <!-- Lobby Player Toolbar (below locked site navbar) -->
+    <section
+      class="lg-enter relative z-20 mb-8 flex flex-wrap items-center justify-between gap-4"
     >
-      <a
-        routerLink="/"
-        class="rounded-md px-3 py-1.5 text-sm text-white/70 hover:text-white transition-colors"
+      <!-- Game Filter Tabs -->
+      <div
+        class="flex flex-wrap liquid-glass items-center gap-1 rounded-xl px-2 py-2"
+        role="tablist"
+        aria-label="Game Selector"
       >
-        Home
-      </a>
-      @for (g of gameOptions; track g.type) {
-        <button
-          type="button"
-          (click)="selectGameType(g.type)"
-          class="rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
-          [class]="
-            selectedGameType() === g.type
-              ? 'bg-white/15 text-white'
-              : 'text-white/70 hover:text-white'
-          "
-        >
-          {{ g.label }}
-        </button>
-      }
-    </nav>
+        @for (g of gameOptions; track g.type) {
+          <button
+            type="button"
+            (click)="selectGameType(g.type)"
+            class="rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+            [class]="
+              selectedGameType() === g.type
+                ? 'bg-white/15 text-white'
+                : 'text-white/70 hover:text-white'
+            "
+          >
+            {{ g.label }}
+          </button>
+        }
+      </div>
 
-    <!-- Chips & Profile -->
+      <!-- Chips & Profile -->
     <div class="flex items-center gap-2.5">
       <div
         class="liquid-glass rounded-full px-4 py-2 text-sm font-medium text-white"
@@ -148,10 +143,7 @@
         }
       </div>
     </div>
-  </header>
-
-  <!-- Workspace Container -->
-  <main class="mx-auto max-w-6xl px-5 sm:px-8 pt-4">
+    </section>
     <!-- Hero Greeting -->
     <section class="lg-enter lg-d1 mb-8 flex flex-col justify-between gap-5 md:flex-row md:items-end">
       <div>

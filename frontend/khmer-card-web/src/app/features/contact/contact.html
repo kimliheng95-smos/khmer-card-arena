@@ -1,0 +1,128 @@
+<div class="relative min-h-screen w-full px-5 sm:px-8 pt-24 pb-16 text-white">
+  <main class="mx-auto w-full max-w-5xl space-y-6">
+    <!-- Top Section Title -->
+    <div class="lg-enter space-y-2">
+      <span class="liquid-glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-white/85">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+        <span>ព័ត៌មានអ្នកបង្កើត &amp; ទំនាក់ទំនង · Creator Profile</span>
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-medium tracking-tight text-white">
+        About the Creator &amp; Contact
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-white/65">
+        {{ creator.bio }}
+      </p>
+    </div>
+
+    <!-- Main Creator Grid -->
+    <div class="grid gap-6 lg:grid-cols-[320px_1fr]">
+      <!-- Creator Photo & Quick Links Card -->
+      <aside class="lg-enter lg-d1 liquid-glass-surface glass-card-hover flex flex-col rounded-3xl p-5">
+        <div class="aspect-square w-full overflow-hidden rounded-2xl border border-white/15 bg-black/40">
+          <img
+            [src]="creator.photoUrl"
+            [alt]="creator.name + ' portrait'"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div class="mt-5 space-y-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-300">
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            {{ creator.purposeBadge }}
+          </span>
+          <h2 class="text-2xl font-medium text-white">{{ creator.name }}</h2>
+          <p class="text-xs text-white/65">{{ creator.role }}</p>
+          <p class="text-xs font-medium text-amber-200/90">{{ creator.school }}</p>
+        </div>
+
+        <div class="mt-5 flex flex-col gap-2.5 border-t border-white/10 pt-5">
+          <a
+            [href]="creator.githubProfileUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-cta-white w-full py-2.5 text-center text-sm"
+          >
+            GitHub Profile →
+          </a>
+          <a
+            [href]="creator.repositoryUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="liquid-glass w-full rounded-full py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-white/10"
+          >
+            View Source Repository
+          </a>
+          <a
+            routerLink="/"
+            class="liquid-glass w-full rounded-full py-2.5 text-center text-sm font-medium text-white/85 transition-colors hover:bg-white/10"
+          >
+            ← Back to Arena Home
+          </a>
+        </div>
+      </aside>
+
+      <!-- Creator Details, School, Purpose & Stack -->
+      <div class="space-y-6">
+        <!-- Creator & School Details -->
+        <section class="lg-enter lg-d2 liquid-glass-surface rounded-3xl p-6 sm:p-7">
+          <h2 class="mb-4 text-lg font-medium text-white">
+            ព័ត៌មានលម្អិតអ្នកបង្កើត · Creator &amp; Academic Details
+          </h2>
+
+          <dl class="grid gap-3.5 sm:grid-cols-2">
+            @for (fact of creator.facts; track fact.labelEn) {
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5">
+                <dt class="text-[11px] font-medium text-white/50">
+                  {{ fact.labelKh }} · {{ fact.labelEn }}
+                </dt>
+                <dd class="mt-1 text-sm font-medium text-white">{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+
+        <!-- Educational Purpose Notice -->
+        <section class="lg-enter lg-d3 liquid-glass-surface rounded-3xl p-6 sm:p-7">
+          <div class="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-amber-200/90">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
+            <span>គោលបំណងសិក្សា · Educational Purpose</span>
+          </div>
+          <p class="text-sm leading-relaxed text-white/80">
+            {{ creator.purposeNoteKh }}
+          </p>
+        </section>
+
+        <!-- Tech Stack & Games Implemented -->
+        <div class="grid gap-6 sm:grid-cols-2">
+          <section class="lg-enter lg-d3 liquid-glass-surface rounded-3xl p-6">
+            <h3 class="mb-3 text-sm font-medium uppercase tracking-wider text-white/60">
+              Tech Stack
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              @for (tech of creator.techStack; track tech) {
+                <span class="liquid-glass rounded-full px-3 py-1.5 text-xs font-medium text-white/85">
+                  {{ tech }}
+                </span>
+              }
+            </div>
+          </section>
+
+          <section class="lg-enter lg-d4 liquid-glass-surface rounded-3xl p-6">
+            <h3 class="mb-3 text-sm font-medium uppercase tracking-wider text-white/60">
+              Games Built
+            </h3>
+            <ul class="space-y-2 text-sm text-white/80">
+              @for (game of creator.gamesBuilt; track game) {
+                <li class="flex items-center gap-2">
+                  <span class="h-1.5 w-1.5 rounded-full bg-white/65"></span>
+                  <span>{{ game }}</span>
+                </li>
+              }
+            </ul>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

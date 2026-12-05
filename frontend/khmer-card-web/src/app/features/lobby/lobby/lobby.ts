@@ -6,13 +6,13 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../core/services/auth';
 import { GameType } from '../../../core/services/game';
 import { Room, RoomService } from '../../../core/services/room';
+import { SiteNavigationService } from '../../../core/services/site-navigation';
 import { User, UserResponse } from '../../../core/services/user';
 import { extractErrorMessage } from '../../../core/utils/http-error';
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [DecimalPipe, FormsModule, RouterLink, BrandLogo],
+  imports: [DecimalPipe, FormsModule, RouterLink],
   selector: 'app-lobby',
   styleUrl: './lobby.css',
   templateUrl: './lobby.html',
@@ -24,6 +24,7 @@ export class Lobby {
   private router = inject(Router);
   private route = inject(ActivatedRoute, { optional: true });
   private destroyRef = inject(DestroyRef);
+  private siteNav = inject(SiteNavigationService);
 
   readonly user = signal<UserResponse | null>(null);
   readonly slides = ARENA_SLIDES;
@@ -151,6 +152,7 @@ export class Lobby {
 
   logout(): void {
     this.auth.logout();
+    this.siteNav.refreshAuthState();
     void this.router.navigate(['/login']);
   }
 

@@ -4,11 +4,10 @@ import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
 import { GameType } from '../../../core/services/game';
 import { extractErrorMessage } from '../../../core/utils/http-error';
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
 import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [RouterLink, FormsModule, BrandLogo],
+  imports: [RouterLink, FormsModule],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',

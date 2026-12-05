@@ -30,6 +30,10 @@
     ></div>
   </div>
 
+  @if (nav.showSiteNavbar()) {
+    <app-site-navbar />
+  }
+
   <!-- Route content above backdrop -->
   <div class="relative z-10 min-h-screen w-full">
     <router-outlet />

@@ -1,37 +1,48 @@
 import { Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
-import { BrandLogo } from '../../../shared/components/brand-logo/brand-logo';
+import { GameType } from '../../../core/services/game';
+import { SiteNavigationService } from '../../../core/services/site-navigation';
 import { HeroCards } from '../../../shared/components/hero-cards/hero-cards';
 import { ARENA_SLIDES, ArenaSlide } from '../../../shared/data/arena-slides';
 
 @Component({
   selector: 'app-home-hero',
   standalone: true,
-  imports: [BrandLogo, HeroCards],
+  imports: [HeroCards],
   templateUrl: './home-hero.html',
   styleUrl: './home-hero.css',
 })
 export class HomeHero {
   private router = inject(Router);
+  private route = inject(ActivatedRoute, { optional: true });
   private destroyRef = inject(DestroyRef);
+  private nav = inject(SiteNavigationService);
 
   readonly slides: ArenaSlide[] = ARENA_SLIDES;
-  readonly currentIndex = signal(0);
+  readonly currentIndex = this.nav.activeGameIndex;
   readonly seats = signal(2);
   readonly activeNav = signal<'Home' | 'Games'>('Home');
-  readonly menuOpen = signal(false);
-  readonly gamesMenuOpen = signal(false);
-  readonly showRules = signal(false);
-  readonly isLoggedIn = signal(false);
+  readonly menuOpen = this.nav.mobileMenuOpen;
+  readonly gamesMenuOpen = this.nav.gamesDropdownOpen;
+  readonly showRules = this.nav.showRulesModal;
+  readonly isLoggedIn = this.nav.isLoggedIn;
 
-  readonly currentSlide = computed(() => this.slides[this.currentIndex()]);
+  readonly currentSlide = computed(() => this.slides[this.currentIndex()] ?? this.slides[0]);
 
   private rotateTimer: ReturnType<typeof setInterval> | null = null;
 
   constructor() {
+    const gameParam = this.route?.snapshot?.queryParamMap?.get('game') as GameType | null;
+    if (gameParam) {
+      const idx = this.slides.findIndex((s) => s.gameType === gameParam);
+      if (idx >= 0) {
+        this.jumpTo(idx);
+      }
+    }
+
     afterNextRender(() => {
-      this.isLoggedIn.set(Boolean(localStorage.getItem('token')));
+      this.nav.refreshAuthState();
       this.startAutoRotate();
 
       this.destroyRef.onDestroy(() => {

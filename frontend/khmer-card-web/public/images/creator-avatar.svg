@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Kim Liheng Creator Portrait">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="55%" stop-color="#0b1220" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <radialGradient id="glowA" cx="25%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowB" cx="80%" cy="82%" r="60%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="silGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="320" rx="36" fill="url(#bgGrad)" />
+  <rect width="320" height="320" rx="36" fill="url(#glowA)" />
+  <rect width="320" height="320" rx="36" fill="url(#glowB)" />
+
+  <!-- Subtle architectural grid rings -->
+  <circle cx="160" cy="148" r="102" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65" />
+  <circle cx="160" cy="148" r="78" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+
+  <!-- Stylized portrait silhouette -->
+  <circle cx="160" cy="122" r="34" fill="url(#silGrad)" />
+  <path
+    d="M94 236c6-38 33-58 66-58s60 20 66 58c-20 14-42 20-66 20s-46-6-66-20z"
+    fill="url(#silGrad)"
+  />
+
+  <!-- Top badge chips -->
+  <g transform="translate(22 22)">
+    <rect width="84" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" />
+    <circle cx="14" cy="13" r="3.5" fill="#34d399" />
+    <text x="24" y="17" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">
+      SETEC
+    </text>
+  </g>
+
+  <g transform="translate(242 22)">
+    <rect width="56" height="26" rx="13" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" />
+    <text x="28" y="17" text-anchor="middle" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="1">
+      KL
+    </text>
+  </g>
+
+  <!-- Subtle bottom label -->
+  <rect x="44" y="266" width="232" height="32" rx="16" fill="rgba(7,9,14,0.72)" stroke="rgba(255,255,255,0.18)" />
+  <text x="160" y="286" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11.5" font-weight="500" letter-spacing="0.6">
+    KIM LIHENG · DEVELOPER
+  </text>
+</svg>

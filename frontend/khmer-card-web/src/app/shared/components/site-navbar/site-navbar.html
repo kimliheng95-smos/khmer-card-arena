@@ -1,0 +1,344 @@
+<header
+  class="fixed top-0 left-0 right-0 z-30 h-[76px] border-b border-white/[0.06] bg-[#07090e]/45 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-full w-full items-center justify-between px-5 sm:px-8">
+    <!-- Left Logo (flex-1 balances right CTA column so center pill stays dead-center) -->
+    <div class="flex items-center md:flex-1">
+      <app-brand-logo linkTo="/" ariaLabel="Khmer Card Arena home" />
+    </div>
+
+    <!-- Center Glass Nav Pill (Desktop) -->
+    <nav
+      class="hidden md:flex shrink-0 liquid-glass overflow-visible items-center gap-1 rounded-xl px-2 py-2"
+      aria-label="Main"
+    >
+      <a
+        routerLink="/"
+        (click)="nav.closeAllMenus()"
+        class="flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors"
+        [class]="
+          nav.currentPath() === '/'
+            ? 'bg-white/15 text-white'
+            : 'text-white/70 hover:text-white'
+        "
+      >
+        Home
+      </a>
+
+      <div class="relative">
+        <button
+          type="button"
+          (click)="nav.toggleGamesDropdown()"
+          class="flex items-center gap-0.5 whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+          [class]="
+            nav.gamesDropdownOpen()
+              ? 'bg-white/15 text-white'
+              : 'text-white/70 hover:text-white'
+          "
+        >
+          <span>Games</span>
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="mt-px transition-transform duration-200"
+            [class.rotate-180]="nav.gamesDropdownOpen()"
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+
+        @if (nav.gamesDropdownOpen()) {
+          <div class="lg-dropdown-in liquid-glass-surface absolute left-0 top-12 z-40 w-64 rounded-2xl p-2">
+            @for (slide of slides; track slide.id) {
+              <button
+                type="button"
+                (click)="nav.selectGame(slide.id)"
+                class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors cursor-pointer"
+                [class]="
+                  nav.activeGameIndex() === slide.id
+                    ? 'bg-white/15 text-white'
+                    : 'text-white/75 hover:bg-white/10 hover:text-white'
+                "
+              >
+                <span class="font-medium">{{ slide.titleLine1.replace(' /', '') }}</span>
+                <span class="text-xs text-white/55">2–{{ slide.maxSeats }}P</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+
+      <button
+        type="button"
+        (click)="goToLobby()"
+        class="flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+        [class]="
+          nav.currentPath() === '/lobby'
+            ? 'bg-white/15 text-white'
+            : 'text-white/70 hover:text-white'
+        "
+      >
+        Public Tables
+      </button>
+
+      <button
+        type="button"
+        (click)="nav.openRules()"
+        class="flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors cursor-pointer"
+        [class]="
+          nav.showRulesModal()
+            ? 'bg-white/15 text-white'
+            : 'text-white/70 hover:text-white'
+        "
+      >
+        Game Rules
+      </button>
+
+      <a
+        routerLink="/contact"
+        (click)="nav.closeAllMenus()"
+        class="flex items-center whitespace-nowrap rounded-md px-3 py-1.5 text-sm transition-colors"
+        [class]="
+          nav.currentPath() === '/contact'
+            ? 'bg-white/15 text-white'
+            : 'text-white/70 hover:text-white'
+        "
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Right CTAs (Desktop) -->
+    <div class="hidden md:flex md:flex-1 items-center justify-end gap-3">
+      @if (nav.isLoggedIn()) {
+        <a
+          routerLink="/lobby"
+          (click)="nav.closeAllMenus()"
+          class="liquid-glass whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+          [class.bg-white/15]="nav.currentPath() === '/lobby'"
+        >
+          My Lobby
+        </a>
+        <a
+          routerLink="/lobby"
+          (click)="nav.closeAllMenus()"
+          class="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-white/90"
+        >
+          Create Room
+        </a>
+      } @else {
+        <a
+          routerLink="/login"
+          (click)="nav.closeAllMenus()"
+          class="liquid-glass whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/5"
+          [class.bg-white/15]="nav.currentPath() === '/login'"
+        >
+          Log in
+        </a>
+        <a
+          routerLink="/register"
+          (click)="nav.closeAllMenus()"
+          class="whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-colors hover:bg-white/90"
+        >
+          Begin Now
+        </a>
+      }
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      type="button"
+      class="liquid-glass rounded-lg p-2 text-white md:hidden cursor-pointer"
+      [attr.aria-label]="nav.mobileMenuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="nav.toggleMobileMenu()"
+    >
+      @if (nav.mobileMenuOpen()) {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      } @else {
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="12" y2="12" />
+          <line x1="4" x2="20" y1="6" y2="6" />
+          <line x1="4" x2="20" y1="18" y2="18" />
+        </svg>
+      }
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  @if (nav.mobileMenuOpen()) {
+    <div
+      class="lg-dropdown-in liquid-glass-surface absolute top-[72px] left-4 right-4 z-40 flex flex-col gap-1 rounded-2xl p-4 md:hidden"
+    >
+      <a
+        routerLink="/"
+        (click)="nav.closeAllMenus()"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm transition-colors"
+        [class]="nav.currentPath() === '/' ? 'bg-white/15 text-white' : 'text-white/75 hover:text-white'"
+      >
+        <span>Home</span>
+      </a>
+
+      <div class="rounded-lg px-4 py-2">
+        <p class="mb-2 text-xs font-medium uppercase tracking-wider text-white/50">Games</p>
+        <div class="grid grid-cols-2 gap-1.5">
+          @for (slide of slides; track slide.id) {
+            <button
+              type="button"
+              (click)="nav.selectGame(slide.id)"
+              class="rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors cursor-pointer"
+              [class]="nav.activeGameIndex() === slide.id ? 'bg-white text-black' : 'bg-white/10 text-white/80'"
+            >
+              {{ slide.titleLine1.replace(' /', '') }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="goToLobby()"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm transition-colors cursor-pointer"
+        [class]="nav.currentPath() === '/lobby' ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'"
+      >
+        <span>Public Tables</span>
+      </button>
+
+      <button
+        type="button"
+        (click)="nav.openRules()"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm text-white/80 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+      >
+        <span>Game Rules</span>
+      </button>
+
+      <a
+        routerLink="/contact"
+        (click)="nav.closeAllMenus()"
+        class="flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm transition-colors"
+        [class]="nav.currentPath() === '/contact' ? 'bg-white/15 text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'"
+      >
+        <span>Contact</span>
+      </a>
+
+      <div class="mt-2 flex gap-2 border-t border-white/10 pt-3">
+        @if (nav.isLoggedIn()) {
+          <a
+            routerLink="/lobby"
+            (click)="nav.closeAllMenus()"
+            class="liquid-glass flex-1 rounded-full px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-white/5 transition-colors"
+          >
+            My Lobby
+          </a>
+          <a
+            routerLink="/lobby"
+            (click)="nav.closeAllMenus()"
+            class="flex-1 rounded-full bg-white px-4 py-2.5 text-center text-sm font-medium text-black hover:bg-white/90 transition-colors"
+          >
+            Create Room
+          </a>
+        } @else {
+          <a
+            routerLink="/login"
+            (click)="nav.closeAllMenus()"
+            class="liquid-glass flex-1 rounded-full px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-white/5 transition-colors"
+          >
+            Log in
+          </a>
+          <a
+            routerLink="/register"
+            (click)="nav.closeAllMenus()"
+            class="flex-1 rounded-full bg-white px-4 py-2.5 text-center text-sm font-medium text-black hover:bg-white/90 transition-colors"
+          >
+            Begin Now
+          </a>
+        }
+      </div>
+    </div>
+  }
+</header>
+
+<!-- Global Discover How / Game Rules Liquid Glass Modal -->
+@if (nav.showRulesModal()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-sm"
+    (click)="nav.closeRules()"
+  >
+    <div
+      class="lg-modal-in liquid-glass-surface w-full max-w-lg rounded-3xl p-6 sm:p-7"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="mb-4 flex items-center justify-between">
+        <span class="text-xs font-medium uppercase tracking-wider text-white/60">
+          How To Play · 4 Live Games
+        </span>
+        <button
+          type="button"
+          (click)="nav.closeRules()"
+          aria-label="Close guide"
+          class="liquid-glass flex h-8 w-8 items-center justify-center rounded-full text-sm text-white hover:bg-white/10 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <h2 class="text-2xl font-medium text-white">
+        {{ currentSlide().titleLine1.replace(' /', '') }}
+      </h2>
+      <p class="mt-1 text-xs text-white/60">{{ currentSlide().spec }}</p>
+      <p class="mt-4 text-sm leading-relaxed text-white/80">{{ currentSlide().rulesSummary }}</p>
+
+      <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        @for (slide of slides; track slide.id) {
+          <button
+            type="button"
+            (click)="nav.activeGameIndex.set(slide.id)"
+            class="rounded-xl px-3 py-2 text-xs font-medium transition-colors cursor-pointer"
+            [class]="nav.activeGameIndex() === slide.id ? 'bg-white text-black' : 'bg-white/10 text-white/75 hover:text-white'"
+          >
+            {{ slide.titleLine1.replace(' /', '') }}
+          </button>
+        }
+      </div>
+
+      <div class="mt-6 flex gap-3">
+        <button
+          type="button"
+          (click)="enterGameLobby()"
+          class="glass-cta-white flex-1 py-3 text-sm cursor-pointer"
+        >
+          Enter {{ currentSlide().titleLine1.replace(' /', '') }} Lobby
+        </button>
+      </div>
+    </div>
+  </div>
+}
