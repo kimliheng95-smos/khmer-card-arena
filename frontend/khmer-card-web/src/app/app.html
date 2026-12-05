@@ -40,11 +40,11 @@
     aria-label="Educational purpose notice"
     class="fixed bottom-0 left-0 right-0 z-20 h-10 border-t border-white/10 bg-[#07090e]/80 backdrop-blur-md"
   >
-    <div class="marquee-viewport flex h-full w-full items-center overflow-hidden">
-      <div class="marquee-track flex flex-nowrap items-center">
+    <div class="app-footer-marquee-viewport flex h-full w-full items-center overflow-hidden">
+      <div class="app-footer-marquee-track">
         @for (group of marqueeCopies; track group) {
           <div
-            class="marquee-group flex shrink-0 flex-nowrap items-center"
+            class="flex shrink-0 flex-nowrap items-center"
             [attr.aria-hidden]="group === 1 ? 'true' : null"
           >
             @for (copy of marqueeCopies; track copy) {
