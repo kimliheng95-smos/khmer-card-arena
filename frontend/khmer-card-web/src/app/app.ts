@@ -13,6 +13,7 @@ export const BG_VIDEO =
 export class App {
   protected readonly title = signal('khmer-card-web');
   readonly bgVideo = BG_VIDEO;
+  readonly marqueeCopies = [0, 1];
   readonly disclaimerText =
     'សូមគោរពជម្រាបជូនភ្ញៀវកិត្តិយស និងអ្នកទស្សនាទាំងអស់មេត្តាជ្រាបថា៖ Website នេះបង្កើតឡើងមិនមែនមានគោលបំណងក្នុងការបង្កើតល្បែងណាមួយទេ គ្រាន់តែបង្កើតឡើងក្នុងគោលបំណងសិក្សា និងស្រាវជ្រាវបច្ចេកវិទ្យាតែប៉ុណ្ណោះ។ សូមអភ័យទោសរាល់កំហុសឆ្គងដោយអចេតនា និងសូមថ្លែងអំណរគុណដោយសេចក្តីគោរពដ៏ខ្ពង់ខ្ពស់។';
 
