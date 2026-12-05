@@ -23,6 +23,7 @@ describe('App', () => {
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
     const footer = compiled.querySelector('footer[aria-label="Educational purpose notice"]');
     expect(footer).not.toBeNull();
-    expect(footer?.textContent).toContain('គោលបំណងសិក្សាតែប៉ុណ្ណោះ');
+    expect(footer?.textContent).toContain('សូមគោរពជម្រាបជូន');
+    expect(footer?.textContent).toContain('គោលបំណងសិក្សា');
   });
 });

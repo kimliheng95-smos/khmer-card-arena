@@ -13,7 +13,7 @@
 }
 
 .marquee-track {
-  animation: footerMarqueeScroll 28s linear infinite;
+  animation: footerMarqueeScroll 42s linear infinite;
   will-change: transform;
 }
 
