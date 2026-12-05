@@ -14,9 +14,6 @@ export interface CreatorProfile {
   purposeBadge: string;
   purposeNoteKh: string;
   bio: string;
-  githubProfileUrl: string;
-  repositoryUrl: string;
-  liveDemoUrl: string;
   facts: CreatorInfoFact[];
   techStack: string[];
   gamesBuilt: string[];
@@ -27,15 +24,12 @@ export const CREATOR_PROFILE: CreatorProfile = {
   role: 'Full-Stack Web Developer · Student Creator',
   school: 'SETEC Institute',
   location: 'Phnom Penh, Cambodia',
-  photoUrl: 'images/creator-avatar.svg',
+  photoUrl: 'images/creator-profile.jpg',
   projectTitle: 'Khmer Card Arena',
   purposeBadge: 'Academic Study Project',
   purposeNoteKh:
     'គម្រោងនេះត្រូវបានបង្កើតឡើងក្នុងគោលបំណងសិក្សា ស្រាវជ្រាវ និងការអនុវត្តន៍បច្ចេកវិទ្យា Web Full-Stack តែប៉ុណ្ណោះ មិនមែនជាគេហទំព័រល្បែងស៊ីសងពាណិជ្ជកម្មឡើយ។',
   bio: 'Built to explore real-time WebSocket game rooms, JWT security, responsive Liquid Glass interfaces, and modern cloud deployment workflows.',
-  githubProfileUrl: 'https://github.com/kimliheng95-smos',
-  repositoryUrl: 'https://github.com/kimliheng95-smos/khmer-card-arena',
-  liveDemoUrl: 'https://kimliheng95-smos.github.io/khmer-card-arena/',
   facts: [
     {
       labelKh: 'ឈ្មោះអ្នកបង្កើត',
@@ -58,9 +52,14 @@ export const CREATOR_PROFILE: CreatorProfile = {
       value: 'Real-Time Multiplayer Academic Study App',
     },
     {
-      labelKh: 'GitHub',
-      labelEn: 'Repository & Profile',
-      value: 'github.com/kimliheng95-smos',
+      labelKh: 'គោលបំណង',
+      labelEn: 'Purpose',
+      value: 'Educational & Technology Research Only',
+    },
+    {
+      labelKh: 'ហ្គេមក្នុងប្រព័ន្ធ',
+      labelEn: 'Live Arena Modes',
+      value: 'Pok Deng PvP · Tien Len · Khmer Dice · Baccarat',
     },
   ],
   techStack: [
@@ -71,7 +70,6 @@ export const CREATOR_PROFILE: CreatorProfile = {
     'STOMP WebSocket',
     'PostgreSQL',
     'JWT Security',
-    'Docker + GitHub Pages',
   ],
   gamesBuilt: [
     'Pok Deng PvP (ប៉ោកដេង)',

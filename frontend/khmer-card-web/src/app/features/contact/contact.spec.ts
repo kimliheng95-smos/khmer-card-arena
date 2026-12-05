@@ -16,12 +16,14 @@ describe('Contact', () => {
     await fixture.whenStable();
   });
 
-  it('should render creator name, school, photo, and GitHub contact links', () => {
+  it('should render creator name, school, profile photo, and omit public source links', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.textContent).toContain('Kim Liheng');
     expect(compiled.textContent).toContain('SETEC Institute');
+    expect(compiled.textContent).not.toContain('View Source Repository');
+    expect(compiled.textContent).not.toContain('GitHub Profile');
     const img = compiled.querySelector('img');
     expect(img).not.toBeNull();
-    expect(img?.getAttribute('src')).toContain('images/creator-avatar.svg');
+    expect(img?.getAttribute('src')).toContain('images/creator-profile.jpg');
   });
 });
