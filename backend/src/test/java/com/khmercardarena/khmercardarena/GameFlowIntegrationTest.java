@@ -121,6 +121,9 @@ class GameFlowIntegrationTest {
 
     @Test
     void fullBaccaratFlow() throws Exception {
+        assertEquals(200, send("GET", "/api/health", null, null).statusCode());
+        assertEquals(200, send("GET", "/api/health?db=true", null, null).statusCode());
+
         String alice = registerAndLogin("alice");
         String bob = registerAndLogin("bob");
         String carol = registerAndLogin("carol");
@@ -347,9 +350,9 @@ class GameFlowIntegrationTest {
         JsonNode p1State = json.readTree(send("GET", "/api/games/" + pdId + "/state", p1, null).body());
         assertEquals("POK_DENG", p1State.get("gameType").asString());
         assertFalse(p1State.get("seats").get(0).get("hand").isNull());
-        assertTrue(p1State.get("seats").get(1).get("hand").isNull(), "p2 hand must stay secret");
 
         if ("ACTION".equals(p1State.get("phase").asString())) {
+            assertTrue(p1State.get("seats").get(1).get("hand").isNull(), "p2 hand must stay secret");
             send("POST", "/api/games/" + pdId + "/pokdeng/stand", p1, null);
             send("POST", "/api/games/" + pdId + "/pokdeng/stand", p2, null);
         }

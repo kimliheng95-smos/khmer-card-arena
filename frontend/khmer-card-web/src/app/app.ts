@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild, afterNextRender, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
+import { BackendWarmupService } from './core/services/backend-warmup';
 import { SiteNavigationService } from './core/services/site-navigation';
 import { SiteNavbar } from './shared/components/site-navbar/site-navbar';
 
@@ -16,6 +17,7 @@ export const BG_VIDEO =
 export class App {
   protected readonly title = signal('khmer-card-web');
   readonly nav = inject(SiteNavigationService);
+  private warmup = inject(BackendWarmupService);
   readonly bgVideo = BG_VIDEO;
   readonly marqueeCopies = [0, 1];
   readonly disclaimerText =
@@ -25,6 +27,7 @@ export class App {
 
   constructor() {
     afterNextRender(() => {
+      this.warmup.warmUp();
       const video = this.bgVideoEl?.nativeElement;
       if (video && typeof video.play === 'function') {
         video.muted = true;

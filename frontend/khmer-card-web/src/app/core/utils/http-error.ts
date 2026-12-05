@@ -1,10 +1,29 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { TimeoutError } from 'rxjs';
 
-/** Extracts a readable error message from backend JSON or text error responses. */
+import { isLocalOrLanHost } from './api-url';
+
+function isTimeoutError(error: unknown): boolean {
+  return (
+    error instanceof TimeoutError ||
+    (typeof error === 'object' && error !== null && (error as { name?: unknown }).name === 'TimeoutError')
+  );
+}
+
+/** Extracts a readable error message from backend JSON, text, or network/timeout errors. */
 export function extractErrorMessage(error: unknown, fallback: string): string {
+  if (isTimeoutError(error)) {
+    return 'Server កំពុងដាស់ពីស្ថានភាពគេងយូរបន្តិច (Render Free Tier)។ សូមចុចម្តងទៀតឥឡូវនេះ!';
+  }
+
   if (error instanceof HttpErrorResponse) {
     if (error.status === 0) {
-      return 'Cannot reach the server. Make sure the backend is running on port 8080.';
+      const host =
+        typeof window !== 'undefined' && window.location?.hostname ? window.location.hostname : 'localhost';
+      if (isLocalOrLanHost(host)) {
+        return 'Cannot reach the server. Make sure the backend is running on port 8080.';
+      }
+      return 'Server លើ Cloud កំពុងភ្ញាក់ឡើងវិញ ឬមិនទាន់ឆ្លើយតប។ សូមរង់ចាំប៉ុន្មានវិនាទី ហើយចុចម្តងទៀត។';
     }
     const body = error.error;
     if (typeof body === 'string' && body.trim()) {

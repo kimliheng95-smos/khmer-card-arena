@@ -1,13 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { Auth } from '../../../core/services/auth';
+import { BackendWarmupService, withAuthTimeout } from '../../../core/services/backend-warmup';
 import { GameType } from '../../../core/services/game';
 import { extractErrorMessage } from '../../../core/utils/http-error';
+import { ServerStatusBadge } from '../../../shared/components/server-status-badge/server-status-badge';
 import { ARENA_SLIDES, getSlideByGame } from '../../../shared/data/arena-slides';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule, ServerStatusBadge],
   selector: 'app-register',
   styleUrl: './register.css',
   templateUrl: './register.html',
@@ -16,6 +18,7 @@ export class Register {
   private auth = inject(Auth);
   private router = inject(Router);
   private route = inject(ActivatedRoute, { optional: true });
+  readonly warmup = inject(BackendWarmupService);
 
   readonly slides = ARENA_SLIDES;
   readonly selectedGame = signal<GameType>('TIEN_LEN');
@@ -31,6 +34,7 @@ export class Register {
   readonly errorMessage = signal('');
   readonly successMessage = signal('');
   readonly isLoading = signal(false);
+  readonly isSlowWake = signal(false);
 
   constructor() {
     const qp = this.route?.snapshot?.queryParamMap;
@@ -45,6 +49,10 @@ export class Register {
         this.selectedSeats.set(parsed);
       }
     }
+
+    afterNextRender(() => {
+      this.warmup.warmUp();
+    });
   }
 
   queryCarryOver(): Record<string, string | number> {
@@ -81,28 +89,33 @@ export class Register {
     }
 
     this.isLoading.set(true);
+    this.isSlowWake.set(false);
 
     const name = this.displayName.trim() || this.username.trim();
 
-    this.auth
-      .register({
+    withAuthTimeout(
+      this.auth.register({
         username: this.username.trim(),
         email: this.email.trim(),
         password: this.password,
         displayName: name,
-      })
-      .subscribe({
-        next: (response) => {
-          this.isLoading.set(false);
-          this.successMessage.set(response.message);
-          void this.router.navigate(['/login'], { queryParams: this.queryCarryOver() });
-        },
-        error: (error) => {
-          this.isLoading.set(false);
-          this.errorMessage.set(
-            extractErrorMessage(error, 'Registration failed. Please try again.'),
-          );
-        },
-      });
+      }),
+      () => this.isSlowWake.set(true),
+      () => {
+        this.isLoading.set(false);
+        this.isSlowWake.set(false);
+      },
+    ).subscribe({
+      next: (response) => {
+        this.warmup.markReady();
+        this.successMessage.set(response.message);
+        void this.router.navigate(['/login'], { queryParams: this.queryCarryOver() });
+      },
+      error: (error) => {
+        this.errorMessage.set(
+          extractErrorMessage(error, 'Registration failed. Please try again.'),
+        );
+      },
+    });
   }
 }
