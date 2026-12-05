@@ -13,6 +13,8 @@ export const BG_VIDEO =
 export class App {
   protected readonly title = signal('khmer-card-web');
   readonly bgVideo = BG_VIDEO;
+  readonly disclaimerText =
+    'Website នេះបង្កើតឡើងមិនមែនមានគោលបំណងក្នុងការបង្កើតល្បែងណាមួយទេ គ្រាន់តែបង្កើតឡើងក្នុងគោលបំណងសិក្សាតែប៉ុណ្ណោះ។';
 
   @ViewChild('bgVideoEl') private bgVideoEl?: ElementRef<HTMLVideoElement>;
 

@@ -34,4 +34,38 @@
   <div class="relative z-10 min-h-screen w-full">
     <router-outlet />
   </div>
+
+  <!-- Global Educational Disclaimer Footer Marquee -->
+  <footer
+    aria-label="Educational purpose notice"
+    class="fixed bottom-0 left-0 right-0 z-20 h-[34px] border-t border-white/10 bg-[#07090e]/75 backdrop-blur-md"
+  >
+    <div class="marquee-viewport flex h-full w-full items-center overflow-hidden">
+      <div class="marquee-track flex w-max items-center">
+        <div class="marquee-group flex shrink-0 items-center">
+          <span class="mx-8 inline-flex items-center gap-2 whitespace-nowrap text-xs font-normal tracking-wide text-white/80">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300/85" aria-hidden="true"></span>
+            <span>{{ disclaimerText }}</span>
+          </span>
+          <span
+            class="mx-8 inline-flex items-center gap-2 whitespace-nowrap text-xs font-normal tracking-wide text-white/80"
+            aria-hidden="true"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300/85"></span>
+            <span>{{ disclaimerText }}</span>
+          </span>
+        </div>
+        <div class="marquee-group flex shrink-0 items-center" aria-hidden="true">
+          <span class="mx-8 inline-flex items-center gap-2 whitespace-nowrap text-xs font-normal tracking-wide text-white/80">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300/85"></span>
+            <span>{{ disclaimerText }}</span>
+          </span>
+          <span class="mx-8 inline-flex items-center gap-2 whitespace-nowrap text-xs font-normal tracking-wide text-white/80">
+            <span class="h-1.5 w-1.5 rounded-full bg-amber-300/85"></span>
+            <span>{{ disclaimerText }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
 </div>

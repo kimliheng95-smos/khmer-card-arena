@@ -15,11 +15,14 @@ describe('App', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render looping background video and router outlet', async () => {
+  it('should render looping background video, router outlet, and disclaimer footer marquee', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('video')).not.toBeNull();
     expect(compiled.querySelector('router-outlet')).not.toBeNull();
+    const footer = compiled.querySelector('footer[aria-label="Educational purpose notice"]');
+    expect(footer).not.toBeNull();
+    expect(footer?.textContent).toContain('គោលបំណងសិក្សាតែប៉ុណ្ណោះ');
   });
 });
